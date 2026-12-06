@@ -1,6 +1,6 @@
 # SIAKA — Landing Page Design System
 
-**Universitas Cokroaminoto Makassar:UCM**
+**Universitas Cokroaminoto Makassar**
 **Tanggal:** 6 Desember 2026 — **Status: diimplementasikan 6 Desember 2026** (menindaklanjuti approval Tahap 3); token dapat disesuaikan begitu brand guideline resmi tersedia.
 Dokumen induk: `docs/SIAKA_LANDING_DESIGN_PROPOSAL.md`.
 

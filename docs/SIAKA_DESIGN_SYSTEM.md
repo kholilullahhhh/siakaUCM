@@ -27,7 +27,7 @@ File baru (Fase A) memuat token persis seperti §4.1 master prompt, **dibatasi s
   --color-warning: #B8860B;
   --color-danger: #9B2226;
 
-  --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-heading: 'Fraunces', Georgia, 'Times New Roman', serif;
   --font-body: 'Inter', system-ui, sans-serif;
   --text-hero: clamp(2.5rem, 5vw, 4rem);
   --text-h1: clamp(2rem, 4vw, 3rem);
@@ -52,7 +52,7 @@ File baru (Fase A) memuat token persis seperti §4.1 master prompt, **dibatasi s
 Catatan penerapan:
 - Token `:root` menyentuh seluruh aplikasi, maka untuk menghindari efek ke admin: (a) token warna/typografi hanya dioverride **di dalam `.public-landing`** (seperti pola `--pl-*` saat ini), atau (b) `design-tokens.css` dimuat hanya pada layout publik. Rekomendasi: **(a)** — file token global berisi definisi, dan `.public-landing { --bs-*: var(--color-*) }` yang mengikatnya ke Bootstrap hanya di wrapper publik.
 - Palet hijau+emas ini **sementara** sampai warna resmi UCM terkonfirmasi (prompt §4.1). Kontras: primary-700/900 di atas putih >8:1; accent-500 hanya untuk aksen besar/dekoratif dan teks di atas latar hijau tua; teks sekunder `#5C5C5C` di atas surface ≈6,7:1.
-- Font heading diganti ke **Plus Jakarta Sans** (dimuat khusus layout publik seperti Fraunces saat ini); body tetap Inter yang sudah ada.
+- Font heading memakai **Fraunces** (serif display yang lembut, dimuat khusus layout publik); body tetap Inter. Kombinasi serif+Sans ini dipilih agar tipografi terasa hangat-akademis dan tidak kaku.
 
 ### Pemetaan dari token lama
 

@@ -22,7 +22,7 @@
                @if ($adminMode)
                   <div class="d-flex justify-content-center gap-1 mt-2">
                      <a href="{{ route('organization-positions.edit', $position) }}" class="btn btn-xs btn-outline-primary">Edit</a>
-                     <a href="{{ route('organization-positions.create', ['parent_id' => $position->id, 'organization_period_id' => $position->organization_period_id]) }}" class="btn btn-xs btn-outline-success">+ Bawahan</a>
+                     <a href="{{ route('organization-positions.create', ['parent_id' => $position->id, 'organization_period_id' => $position->organization_period_id]) }}" class="btn btn-xs btn-outline-secondary">+ Bawahan</a>
                   </div>
                @endif
             </div>

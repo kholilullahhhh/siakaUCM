@@ -10,6 +10,7 @@
 
 @section('layoutContent')
    <div class="public-landing {{ request()->routeIs('landing.home') ? '' : 'pl-light-page' }}">
+      <div class="pl-scroll-progress" id="plScrollProgress" aria-hidden="true"></div>
       <a class="pl-skip-link" href="#konten">Lewati ke konten utama</a>
       <x-ui.navbar :navigation="$navigation ?? collect()" />
       <main id="konten" tabindex="-1">

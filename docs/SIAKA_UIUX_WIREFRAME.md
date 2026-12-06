@@ -45,7 +45,7 @@ Legenda: `[CMS]` = konten dinamis dari modul CMS · `[VERIFY]` = tampil dengan b
 │ NAVBAR sticky: [logo UCM] Nama Universitas   Menu CMS…   [Masuk SIAKA]│
 ├──────────────────────────────────────────────────────────────────────┤
 │ HERO (media foto/gradient, overlay)                                   │
-│  eyebrow: UNIVERSITAS COKROAMINOTO MAKASSAR:UCM                       │
+│  eyebrow: UNIVERSITAS COKROAMINOTO MAKASSAR                       │
 │  H1 serif/sans besar (headline identitas)                             │
 │  Subheadline orientasi (Islam · kewirausahaan · keunggulan) [VERIFY]  │
 │  Deskripsi 1–2 kalimat                                                │

@@ -69,7 +69,7 @@ Prompt meminta single-page dengan menu anchor. Situs existing bersifat multi-hal
 ## 3. Wireframe teks per section (urutan §7 prompt)
 
 ### 3.1 Navbar sticky
-`[Monogram UCM bila logo belum ada] Nama Universitas:UCM | Menu CMS (Beranda · Profil · Fakultas & Prodi · Struktur Organisasi · Berita · Galeri · Kontak) | [Daftar Sekarang → /kontak] [Masuk SIAKA]` — mobile: hamburger → drawer (sudah terimplementasi Tahap Fase-A sebelumnya, tinggal penambahan CTA Daftar di samping Masuk SIAKA).
+`[Monogram UCM bila logo belum ada] Nama Universitas | Menu CMS (Beranda · Profil · Fakultas & Prodi · Struktur Organisasi · Berita · Galeri · Kontak) | [Daftar Sekarang → /kontak] [Masuk SIAKA]` — mobile: hamburger → drawer (sudah terimplementasi Tahap Fase-A sebelumnya, tinggal penambahan CTA Daftar di samping Masuk SIAKA).
 
 ### 3.2 Hero (`id="beranda"`)
 Media foto/ilustrasi latar + overlay hijau tua · eyebrow nama universitas · H1 identitas · subheadline orientasi · deskripsi portal · CTA primer “Informasi Pendaftaran” (`/kontak`) + sekunder “Jelajahi Program Studi” (`/#fakultas`) · badge akreditasi `[ISI: Baik Sekali — dari statistik manual bila disetujui tampil]` · kredit ilustrasi kecil bila media stok.

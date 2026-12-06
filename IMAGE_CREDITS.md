@@ -8,6 +8,9 @@ Seluruh gambar pada landing page publik disimpan lokal di `public/assets/img/lan
 | `hero-02-ruang-kuliah.webp` (1920px) | Latar hero slide berikutnya bila slide CMS tanpa foto | Garden Sprite | CC0 1.0 | https://commons.wikimedia.org/w/index.php?curid=149049984 | Kursi-kursi auditorium ruang kuliah yang kosong menunggu perkuliahan |
 | `profil-utama-perpustakaan.webp` (912px) | Fallback gambar overview profil & halaman profil bila CMS kosong | (via Rawpixel) | CC0 1.0 | https://www.rawpixel.com/image/6035184/photo-image-public-domain-person-room | Pengunjung belajar dan membaca di ruang baca perpustakaan yang luas |
 | `kehidupan-buku-terbuka.webp` (960px) | Ilustrasi section Kehidupan Kampus/Penelitian (Tahap 4) | Matt Bango | CC0 1.0 | https://stocksnap.io/photo/open-books-HECYA5SP1L | Tumpukan buku terbuka dari berbagai bidang ilmu pengetahuan |
+| `pimpinan/pimpinan-1.webp` (480px) | Foto ilustrasi pimpinan fakultas (detail fakultas) | Direct Media | CC0 1.0 | https://stocksnap.io/photo/senior-business-UTEZRDTKPP | Foto ilustrasi potret profesional pria senior sebagai pimpinan fakultas |
+| `pimpinan/pimpinan-2.webp` (480px) | Foto ilustrasi pimpinan fakultas (detail fakultas) | Direct Media | CC0 1.0 | https://stocksnap.io/photo/business-woman-FPQIEQBMPA | Foto ilustrasi potret profesional wanita sebagai pimpinan fakultas |
+| `pimpinan/pimpinan-3.webp` (480px) | Foto ilustrasi pimpinan fakultas (detail fakultas) | Direct Media | CC0 1.0 | https://stocksnap.io/photo/business-man-IVZBYWKEFM | Foto ilustrasi potret profesional pria sebagai pimpinan fakultas |
 
 Varian responsif untuk setiap file utama: sufiks `-480`, `-800`, `-1200` (sesuai lebar sumber) di folder yang sama, dipakai sebagai `srcset` pada Tahap 4.
 

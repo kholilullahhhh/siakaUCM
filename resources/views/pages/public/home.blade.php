@@ -1,6 +1,6 @@
 @extends('layouts/landingLayout')
 
-@section('title', get_setting('landing.site_name', 'Universitas Cokroaminoto Makassar:UCM'))
+@section('title', get_setting('landing.site_name', 'Universitas Cokroaminoto Makassar'))
 @section('meta-description', get_setting('landing.seo_description', get_setting('landing.description', '')))
 
 @section('content')
@@ -43,26 +43,42 @@
    <x-ui.hero :slides="$slides" :accreditation="$data['accreditation'] ?? null" />
    <div class="pl-motif" aria-hidden="true"></div>
 
-   @if ($data['stats']->isNotEmpty())
-      <section class="pl-stats" aria-label="Statistik universitas">
-         <div class="container">
-            <div class="row g-3">
-               @foreach ($data['stats'] as $stat)
-                  @php
-                     $count = null;
-                     $resolved = trim((string) $stat->resolved_value);
-                     if (preg_match('/^\d{1,3}(\.\d{3})+$/', $resolved) || preg_match('/^\d+$/', $resolved)) {
-                         $count = (int) preg_replace('/[^0-9]/', '', $resolved);
-                     }
-                  @endphp
-                  <div class="col-md-3 col-6">
-                     <x-ui.stat-item :value="$stat->resolved_value" :label="$stat->label" :suffix="$stat->suffix ?? ''" :count="$count" />
-                  </div>
-               @endforeach
-            </div>
+   <section class="pl-section" id="jelajah" aria-labelledby="jelajah-title">
+      <div class="container">
+         <x-ui.section-heading
+            eyebrow="Jelajah UCM"
+            title="Temukan Layanan dan Informasi Penting"
+            description="Universitas Cokroaminoto Makassar" />
+         @php
+            $jelajahItems = [];
+            if ($data['profile']) {
+                $jelajahItems[] = ['icon' => 'ri-building-line', 'title' => 'Profil Universitas', 'text' => 'Kenali identitas, visi, dan arah pengembangan kampus.', 'url' => route('landing.profile')];
+            }
+            $jelajahItems = array_merge($jelajahItems, [
+                ['icon' => 'ri-school-line', 'title' => 'Fakultas', 'text' => 'Daftar fakultas di lingkungan Universitas Cokroaminoto Makassar.', 'url' => route('landing.faculties.index')],
+                ['icon' => 'ri-graduation-cap-line', 'title' => 'Program Studi', 'text' => 'Jelajahi program studi berdasarkan jenjang dan fakultas.', 'url' => route('landing.study-programs.index')],
+                ['icon' => 'ri-node-tree', 'title' => 'Struktur Organisasi', 'text' => 'Struktur pimpinan dan hierarki organisasi kampus.', 'url' => route('landing.organization-chart')],
+                ['icon' => 'ri-newspaper-line', 'title' => 'Berita & Publikasi', 'text' => 'Berita dan informasi terbaru dari lingkungan kampus.', 'url' => route('landing.news.index')],
+                ['icon' => 'ri-gallery-line', 'title' => 'Galeri', 'text' => 'Dokumentasi kegiatan dan suasana kampus.', 'url' => route('landing.gallery.index')],
+                ['icon' => 'ri-contacts-line', 'title' => 'Kontak', 'text' => 'Hubungi kampus dan temukan informasi kontak resmi.', 'url' => route('landing.contact')],
+                ['icon' => 'ri-login-box-line', 'title' => 'Masuk SIAKA', 'text' => 'Akses layanan sistem informasi akademik bagi sivitas kampus.', 'url' => auth()->check() ? route('dashboard') : route('login')],
+            ]);
+         @endphp
+         <div class="row g-4">
+            @foreach ($jelajahItems as $item)
+               <div class="col-md-6 col-xl-3">
+                  <a href="{{ $item['url'] }}" class="pl-card text-decoration-none" data-reveal>
+                     <div class="p-4">
+                        <i class="{{ $item['icon'] }} fs-2 text-primary d-block mb-2" aria-hidden="true"></i>
+                        <h3 class="pl-card-title mb-1">{{ $item['title'] }}</h3>
+                        <p class="pl-card-text mb-0">{{ $item['text'] }}</p>
+                     </div>
+                  </a>
+               </div>
+            @endforeach
          </div>
-      </section>
-   @endif
+      </div>
+   </section>
 
    @if ($profile)
       <section class="pl-section" id="tentang" aria-labelledby="profil-title">
@@ -101,25 +117,43 @@
       </section>
    @endif
 
-   @if ($sambutan)
-      <section class="pl-section pt-0" aria-labelledby="sambutan-title">
+   @if ($sambutan || ($data['rector'] ?? null))
+      @php
+         $rector = $data['rector'] ?? null;
+         $rectorPerson = $rector['person'] ?? null;
+         $rectorInitials = $rectorPerson
+             ? collect(preg_split('/\s+/', trim($rectorPerson->full_name)))->take(2)->map(fn ($w) => strtoupper(substr($w, 0, 1)))->implode('')
+             : 'UCM';
+      @endphp
+      <section class="pl-section pt-0" aria-labelledby="rektor-menyapa-title">
          <div class="container">
             <div class="row g-5 align-items-center">
-               <div class="{{ $sambutan->image_path ? 'col-lg-8' : 'col-lg-10' }}" data-reveal>
-                  <span class="pl-eyebrow">Sambutan Pimpinan</span>
-                  <h2 id="sambutan-title" class="pl-section-title">{{ $sambutan->title }}</h2>
-                  <div class="text-muted">{!! \Illuminate\Support\Str::limit(strip_tags($sambutan->content), 560) !!}</div>
-                  @if ($sambutan->subtitle)
-                     <p class="fw-semibold mt-3 mb-0">{{ $sambutan->subtitle }}</p>
-                  @endif
-               </div>
-               @if ($sambutan->image_path)
-                  <div class="col-lg-4" data-reveal>
-                     <figure class="pl-overview-media mb-0">
-                        <img src="{{ asset('storage/'.$sambutan->image_path) }}" alt="{{ $sambutan->title }}" loading="lazy">
-                     </figure>
+               @if ($rectorPerson)
+                  <div class="col-lg-4 text-center" data-reveal>
+                     @if ($rectorPerson->photo)
+                        <img src="{{ asset('storage/'.$rectorPerson->photo) }}" alt="{{ $rectorPerson->display_name }}" class="pl-rektor-avatar mb-3">
+                     @else
+                        <span class="pl-org-avatar mb-3" style="width:120px;height:120px;font-size:2.4rem" aria-hidden="true">{{ $rectorInitials }}</span>
+                     @endif
+                     <h3 class="h5 mb-1">{{ $rectorPerson->display_name }}</h3>
+                     <p class="pl-meta mb-0">Rektor Universitas Cokroaminoto Makassar</p>
+                     @if ($data['orgPeriod'])
+                        <p class="pl-meta mb-0">{{ $data['orgPeriod']->name }}</p>
+                     @endif
                   </div>
                @endif
+               <div class="{{ $rectorPerson ? 'col-lg-8' : 'col-lg-10' }}" data-reveal>
+                  <span class="pl-eyebrow">Rektor Menyapa</span>
+                  <h2 id="rektor-menyapa-title" class="pl-section-title">{{ $sambutan?->title ?? 'Sambutan Rektor' }}</h2>
+                  @if ($sambutan)
+                     <div class="text-muted">{!! \Illuminate\Support\Str::limit(strip_tags($sambutan->content), 560) !!}</div>
+                     @if ($sambutan->subtitle)
+                        <p class="fw-semibold mt-3 mb-0">{{ $sambutan->subtitle }}</p>
+                     @endif
+                  @else
+                     <p class="text-muted">Sambutan lengkap Rektor akan segera dipublikasikan. Informasi kegiatan dan aktivitas Rektor Universitas Cokroaminoto Makassar akan ditampilkan pada bagian ini setelah terverifikasi.</p>
+                  @endif
+               </div>
             </div>
          </div>
       </section>
@@ -225,21 +259,52 @@
    @if ($data['latestNews']->isNotEmpty())
       <section class="pl-section" aria-labelledby="berita-title">
          <div class="container">
-            <x-landing.section-heading
-               eyebrow="Kabar Kampus"
-               title="Berita Terbaru"
+            <x-ui.section-heading
+               eyebrow="Informasi dan Publikasi"
+               title="Berita Utama"
                :url="route('landing.news.index')"
                link-label="Semua Berita" />
-            <x-landing.news-card :article="$data['latestNews']->first()" featured />
-            @if ($data['latestNews']->count() > 1)
-               <div class="row g-4 mt-2">
-                  @foreach ($data['latestNews']->skip(1) as $article)
-                     <div class="col-md-6">
-                        <x-landing.news-card :article="$article" />
-                     </div>
-                  @endforeach
+            <div class="row g-4">
+               <div class="{{ $data['latestNews']->count() > 1 ? 'col-lg-8' : 'col-12' }}">
+                  <x-landing.news-card :article="$data['latestNews']->first()" featured />
                </div>
-            @endif
+               @if ($data['latestNews']->count() > 1)
+                  <div class="col-lg-4">
+                     <div data-reveal>
+                        <h3 class="h5 mb-3">Berita Terbaru</h3>
+                        <div class="d-grid gap-3 mb-4">
+                           @foreach ($data['latestNews']->skip(1)->take(2) as $article)
+                              <article>
+                                 <div class="pl-meta mb-1">
+                                    @if ($article->category?->name){{ $article->category->name }} · @endif{{ $article->published_at?->format('d M Y') }}
+                                 </div>
+                                 <h4 class="h6 mb-1">
+                                    <a href="{{ route('landing.news.show', $article->slug) }}" class="text-decoration-none">{{ $article->title }}</a>
+                                 </h4>
+                                 <p class="pl-card-text mb-0">{{ \Illuminate\Support\Str::limit($article->excerpt ?? strip_tags($article->content), 90) }}</p>
+                              </article>
+                           @endforeach
+                        </div>
+
+                        <h3 class="h5 mb-3">Agenda Kegiatan</h3>
+                        <div class="d-grid gap-3">
+                           @foreach ($data['latestNews']->skip(1)->take(3) as $article)
+                              <div class="d-flex gap-3 align-items-start">
+                                 <div class="pl-agenda-date" aria-hidden="true">
+                                    <span class="day">{{ $article->published_at?->format('d') }}</span>
+                                    <span class="mon">{{ $article->published_at?->format('M') }}</span>
+                                 </div>
+                                 <div>
+                                    <a href="{{ route('landing.news.show', $article->slug) }}" class="fw-semibold text-decoration-none">{{ $article->title }}</a>
+                                    <div class="pl-meta">{{ $article->category?->name ?? 'Kegiatan Kampus' }}</div>
+                                 </div>
+                              </div>
+                           @endforeach
+                        </div>
+                     </div>
+                  </div>
+               @endif
+            </div>
          </div>
       </section>
    @endif
@@ -288,27 +353,12 @@
       </section>
    @endif
 
-   @if (($data['facilities'] ?? collect())->isNotEmpty())
-      <section class="pl-section pl-section-alt pt-0" aria-labelledby="fasilitas-title">
-         <div class="container">
-            <x-landing.section-heading
-               eyebrow="Fasilitas"
-               title="Fasilitas Kampus"
-               :url="route('landing.facilities.index')"
-               link-label="Semua Fasilitas" />
-            @foreach ($data['facilities'] as $index => $facility)
-               <x-landing.facility-row :facility="$facility" :reversed="$index % 2 === 1" />
-            @endforeach
-         </div>
-      </section>
-   @endif
-
    <section class="pl-section" id="pendaftaran" aria-labelledby="pendaftaran-title">
       <div class="container">
          <x-ui.section-heading
             eyebrow="Pendaftaran"
             title="Alur Pendaftaran"
-            description="Langkah umum untuk memulai perkuliahan di Universitas Cokroaminoto Makassar:UCM. Jadwal dan persyaratan resmi diumumkan melalui kanal resmi kampus." />
+            description="Langkah umum untuk memulai perkuliahan di Universitas Cokroaminoto Makassar. Jadwal dan persyaratan resmi diumumkan melalui kanal resmi kampus." />
          @php
             $steps = [
                 ['Kenali Program Studi', 'Telusuri fakultas dan program studi yang sesuai dengan minat Anda.'],
@@ -354,7 +404,7 @@
    <section class="pl-section pt-0" aria-labelledby="cta-penutup-title">
       <div class="container">
          <div class="pl-cta" data-reveal>
-            <span class="pl-eyebrow justify-content-center">Universitas Cokroaminoto Makassar:UCM</span>
+            <span class="pl-eyebrow justify-content-center">Universitas Cokroaminoto Makassar</span>
             <h2 id="cta-penutup-title" class="pl-section-title">Siap Bergabung dengan UCM?</h2>
             <p class="mb-4">Kenali fakultas dan program studi kami, lalu hubungi kampus untuk informasi lebih lanjut mengenai perkuliahan dan pendaftaran.</p>
             <div class="d-flex flex-wrap justify-content-center gap-2">

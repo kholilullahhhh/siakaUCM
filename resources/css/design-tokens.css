@@ -9,27 +9,27 @@
 
 :root {
    /* === WARNA === */
-   --color-primary-900: #0d2b1f;
-   --color-primary-700: #1a4d35;
-   --color-primary-500: #2d6a4f;
-   --color-primary-100: #e8f0ec;
+   --color-primary-900: #17222b;
+   --color-primary-700: #243240;
+   --color-primary-500: #43536a;
+   --color-primary-100: #eef1f4;
    --color-accent-500: #b8860b;
    --color-accent-100: #fbf3e0;
 
    --color-surface: #fafaf8;
    --color-surface-elevated: #ffffff;
-   --color-text-primary: #1a1a1a;
-   --color-text-secondary: #5c5c5c;
+   --color-text-primary: #24231f;
+   --color-text-secondary: #6f6e66;
    --color-text-inverse: #ffffff;
    --color-border: #e0ddd7;
-   --color-success: #2d6a4f;
+   --color-success: #43536a;
    --color-warning: #b8860b;
    --color-danger: #9b2226;
 
    /* === TIPOGRAFI === */
-   --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+   --font-heading: 'Fraunces', Georgia, 'Times New Roman', serif;
    --font-body: 'Inter', system-ui, sans-serif;
-   --text-hero: clamp(1.9rem, 3.6vw, 2.9rem);
+   --text-hero: clamp(1.85rem, 3.4vw, 2.7rem);
    --text-h1: clamp(2rem, 4vw, 3rem);
    --text-h2: clamp(1.75rem, 3vw, 2.5rem);
    --text-h3: clamp(1.25rem, 2vw, 1.5rem);
@@ -68,16 +68,4 @@
    --z-navbar: 100;
    --z-modal: 200;
    --z-toast: 300;
-}
-
-/* Mode gelap mengikuti preferensi sistem (tanpa toggle manual). */
-@media (prefers-color-scheme: dark) {
-   :root {
-      --color-surface: #0e1e17;
-      --color-surface-elevated: #163026;
-      --color-primary-100: #1e3327;
-      --color-text-primary: #eaf2ed;
-      --color-text-secondary: #afc6b8;
-      --color-border: #2a4a3a;
-   }
 }

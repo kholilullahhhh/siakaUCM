@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 /**
  * @OA\Info(
- *     title="Universitas Cokroaminoto Makassar:UCM API Documentation",
+ *     title="Universitas Cokroaminoto Makassar API Documentation",
  *     version="1.0.0",
- *     description="Dokumentasi API untuk Universitas Cokroaminoto Makassar:UCM. Gunakan Bearer Token untuk otentikasi jika diperlukan.",
+ *     description="Dokumentasi API untuk Universitas Cokroaminoto Makassar. Gunakan Bearer Token untuk otentikasi jika diperlukan.",
  *
  *     @OA\Contact(
  *         email="admin@example.com"

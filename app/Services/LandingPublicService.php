@@ -36,6 +36,9 @@ class LandingPublicService
         return Cache::remember($this->cacheService->key('landing:home'), 300, function () {
             $stats = $this->resolvedStats();
 
+            $orgPeriod = $this->chartService->activePublishedPeriod();
+            $orgLeaders = $orgPeriod ? $this->orgLeaders($orgPeriod) : collect();
+
             return [
                 'slides' => $this->heroRepository->published(),
                 'stats' => $stats,
@@ -55,8 +58,9 @@ class LandingPublicService
                 'latestNews' => $this->newsRepository->published()->take(3),
                 'gallery' => $this->galleryRepository->published()->take(6),
                 'facilities' => $this->facilityRepository->published()->take(4),
-                'orgPeriod' => $orgPeriod = $this->chartService->activePublishedPeriod(),
-                'orgLeaders' => $orgPeriod ? $this->orgLeaders($orgPeriod) : collect(),
+                'orgPeriod' => $orgPeriod,
+                'orgLeaders' => $orgLeaders,
+                'rector' => $orgLeaders->first(fn ($node) => strtolower(trim($node['position']->position_name)) === 'rektor'),
             ];
         });
     }

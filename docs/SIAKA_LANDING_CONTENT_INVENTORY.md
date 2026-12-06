@@ -12,7 +12,7 @@ Legenda status: ✅ terverifikasi · 📝 placeholder/dummy · ⏳ menunggu CMS/
 | Entity | Isi lokal | Keterangan |
 |---|---|---|
 | `landing_pages` | 3 baris: `profil`, `sejarah`, `visi-misi` — semuanya **published** berisi teks placeholder | ⚠️ Placeholder saat ini tampil sebagai konten final — pelanggaran QC §12 prompt; rencana: turunkan ke draft/needs-verification pada Phase 5–6 |
-| `hero_slides` | 1 slide published: “Selamat Datang di Universitas Cokroaminoto Makassar:UCM”, subtitle “Website profil resmi (placeholder)”, tanpa foto CMS | Judul sesuai nama resmi dari pengguna; subtitle masih placeholder |
+| `hero_slides` | 1 slide published: “Selamat Datang di Universitas Cokroaminoto Makassar”, subtitle “Website profil resmi (placeholder)”, tanpa foto CMS | Judul sesuai nama resmi dari pengguna; subtitle masih placeholder |
 | `landing_stats` | 4 item auto (mahasiswa, dosen, fakultas, program studi) | Nilai = hitungan DB lokal dummy (6/3/2/2) — di production akan terisi data riil, tetapi harus dipastikan basis datanya riil sebelum tampil |
 | `faculties` | 2 dummy (`DUMMYFT`, `DUMMYFS`), slug terisi setelah backfill QA, deskripsi kosong | 📝 Bukan fakultas riil |
 | `study_programs` | 2 dummy (`DUMMYTI`, `DUMMYSI`), akreditasi “Baik (Dummy)” | 📝 Bukan prodi riil |

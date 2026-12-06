@@ -4,9 +4,12 @@ namespace Database\Seeders;
 
 use App\Models\HeroSlide;
 use App\Models\LandingPage;
+use App\Models\NavigationItem;
 use App\Models\NewsArticle;
 use App\Models\NewsCategory;
+use App\Models\OrganizationAppointment;
 use App\Models\OrganizationPeriod;
+use App\Models\OrganizationPerson;
 use App\Models\OrganizationPosition;
 use App\Models\Setting;
 use App\Services\LandingCacheService;
@@ -42,6 +45,8 @@ class LandingContentSeeder extends Seeder
         $this->downgradePlaceholderNews();
         $this->downgradePlaceholderOrganization();
         $this->ensureNewsCategories();
+        $this->restructureNavigation();
+        $this->ensureRectorProfile();
         $this->cleanSettings();
     }
 
@@ -109,7 +114,7 @@ class LandingContentSeeder extends Seeder
             }
 
             if ($this->containsMarker($slide->description)) {
-                $slide->description = 'Portal informasi profil dan akademik Universitas Cokroaminoto Makassar:UCM.';
+                $slide->description = 'Portal informasi profil dan akademik Universitas Cokroaminoto Makassar.';
                 $dirty = true;
             }
 
@@ -128,7 +133,7 @@ class LandingContentSeeder extends Seeder
             [
                 'title' => 'Fakultas & Program Studi',
                 'subtitle' => 'Pilihan pendidikan tinggi di Makassar',
-                'description' => 'Jelajahi fakultas dan program studi Universitas Cokroaminoto Makassar:UCM, lalu hubungi kampus untuk informasi lebih lanjut.',
+                'description' => 'Jelajahi fakultas dan program studi Universitas Cokroaminoto Makassar, lalu hubungi kampus untuk informasi lebih lanjut.',
                 'button_label' => 'Jelajahi Program Studi',
                 'button_url' => '/fakultas',
                 'sort_order' => 2,
@@ -181,6 +186,128 @@ class LandingContentSeeder extends Seeder
         });
     }
 
+    protected function restructureNavigation(): void
+    {
+        // Hide the original flat default items (matched by label + route, so
+        // admin-renamed items are preserved) and build grouped menus that
+        // only link to routes that actually exist.
+        $defaults = [
+            'Profil' => 'landing.profile',
+            'Fakultas & Prodi' => 'landing.faculties.index',
+            'Struktur Organisasi' => 'landing.organization-chart',
+            'Berita' => 'landing.news.index',
+            'Galeri' => 'landing.gallery.index',
+            'Kontak' => 'landing.contact',
+        ];
+
+        NavigationItem::query()->where('location', 'header')->whereNull('parent_id')->get()
+            ->each(function (NavigationItem $item) use ($defaults) {
+                if (isset($defaults[$item->label]) && $defaults[$item->label] === $item->route_name) {
+                    $item->is_visible = false;
+                    $item->save();
+                }
+            });
+
+        // Fasilitas removed from the landing navigation by owner request.
+        NavigationItem::query()
+            ->where('label', 'Fasilitas')
+            ->where('route_name', 'landing.facilities.index')
+            ->update(['is_visible' => false]);
+
+        $direct = [
+            ['Beranda', 'landing.home', 1],
+            ['Berita', 'landing.news.index', 5],
+            ['Kontak', 'landing.contact', 6],
+        ];
+
+        foreach ($direct as [$label, $route, $order]) {
+            $item = NavigationItem::query()
+                ->where('location', 'header')->whereNull('parent_id')->where('label', $label)->first();
+
+            if ($item && $item->route_name === $route) {
+                $item->update(['is_visible' => true, 'status' => 'published', 'sort_order' => $order]);
+            } elseif (! $item) {
+                NavigationItem::create([
+                    'location' => 'header', 'label' => $label, 'route_name' => $route,
+                    'sort_order' => $order, 'is_visible' => true, 'status' => 'published',
+                ]);
+            }
+        }
+
+        $groups = [
+            'Tentang UCM' => [
+                ['Profil', 'landing.profile'],
+                ['Sejarah', 'landing.history'],
+                ['Visi & Misi', 'landing.vision-mission'],
+                ['Struktur Organisasi', 'landing.organization-chart'],
+            ],
+            'Pendidikan' => [
+                ['Fakultas', 'landing.faculties.index'],
+                ['Program Studi', 'landing.study-programs.index'],
+            ],
+            'Kampus' => [
+                ['Galeri', 'landing.gallery.index'],
+            ],
+        ];
+
+        $groupOrder = 2;
+        foreach ($groups as $label => $children) {
+            $parent = NavigationItem::firstOrCreate(
+                ['location' => 'header', 'label' => $label, 'parent_id' => null],
+                ['url' => '#', 'route_name' => null, 'sort_order' => $groupOrder, 'is_visible' => true, 'status' => 'published']
+            );
+            $parent->update(['url' => '#', 'sort_order' => $groupOrder, 'is_visible' => true, 'status' => 'published']);
+
+            foreach ($children as $index => [$childLabel, $route]) {
+                NavigationItem::firstOrCreate(
+                    ['location' => 'header', 'label' => $childLabel, 'parent_id' => $parent->id],
+                    ['route_name' => $route, 'sort_order' => $index + 1, 'is_visible' => true, 'status' => 'published']
+                );
+            }
+
+            $groupOrder++;
+        }
+    }
+
+    protected function ensureRectorProfile(): void
+    {
+        // Baseline provided by the project owner (master prompt 6 Dec 2026):
+        // Rektor Dr. Lukman Daris, S.Pi., M.Si., periode 2025-2029.
+        // No photo is fabricated; only name/position/period are recorded.
+        $period = OrganizationPeriod::firstOrCreate(
+            ['name' => 'Periode 2025–2029'],
+            [
+                'start_date' => '2025-01-01',
+                'end_date' => '2029-12-31',
+                'status' => 'published',
+                'is_active' => true,
+                'published_at' => now(),
+            ]
+        );
+
+        $position = OrganizationPosition::firstOrCreate(
+            ['organization_period_id' => $period->id, 'position_name' => 'Rektor'],
+            ['parent_id' => null, 'level' => 0, 'sort_order' => 1, 'is_visible' => true, 'status' => 'published']
+        );
+
+        $person = OrganizationPerson::firstOrCreate(
+            ['full_name' => 'Lukman Daris'],
+            ['title_prefix' => 'Dr.', 'title_suffix' => 'S.Pi., M.Si.', 'is_active' => true]
+        );
+
+        OrganizationAppointment::firstOrCreate(
+            [
+                'organization_position_id' => $position->id,
+                'organization_person_id' => $person->id,
+            ],
+            [
+                'start_date' => '2025-01-01',
+                'end_date' => '2029-12-31',
+                'status' => 'published',
+            ]
+        );
+    }
+
     protected function downgradePlaceholderOrganization(): void
     {
         OrganizationPeriod::query()->get()->each(function (OrganizationPeriod $period) {
@@ -222,8 +349,8 @@ class LandingContentSeeder extends Seeder
     protected function cleanSettings(): void
     {
         $replacements = [
-            'landing.description' => 'Website profil resmi Universitas Cokroaminoto Makassar:UCM.',
-            'landing.seo_description' => 'Website profil resmi Universitas Cokroaminoto Makassar:UCM.',
+            'landing.description' => 'Website profil resmi Universitas Cokroaminoto Makassar.',
+            'landing.seo_description' => 'Website profil resmi Universitas Cokroaminoto Makassar.',
         ];
 
         foreach ($replacements as $key => $value) {
@@ -256,10 +383,10 @@ class LandingContentSeeder extends Seeder
     protected function draftSubtitles(): array
     {
         return [
-            'tentang' => 'Mengenal Universitas Cokroaminoto Makassar:UCM',
+            'tentang' => 'Mengenal Universitas Cokroaminoto Makassar',
             'sambutan' => null,
             'penelitian-pengabdian' => 'Peran universitas dalam pengembangan ilmu pengetahuan dan pemberdayaan masyarakat',
-            'keunggulan' => 'Mengapa belajar di Universitas Cokroaminoto Makassar:UCM',
+            'keunggulan' => 'Mengapa belajar di Universitas Cokroaminoto Makassar',
             'kehidupan-kampus' => 'Kegiatan akademik dan kemahasiswaan di lingkungan kampus',
             'faq' => 'Jawaban atas pertanyaan yang paling sering disampaikan kepada kampus',
         ];
@@ -277,12 +404,12 @@ class LandingContentSeeder extends Seeder
     {
         return [
             'profil' => <<<'HTML'
-<p>Universitas Cokroaminoto Makassar:UCM adalah perguruan tinggi yang berakar pada nilai-nilai pendidikan tinggi Indonesia dan berdomisili di Makassar. Melalui portal ini, universitas menghadirkan informasi resmi mengenai profil, fakultas, program studi, struktur organisasi, berita dan kegiatan kampus, galeri, fasilitas, serta kontak yang dapat dihubungi oleh calon mahasiswa, mahasiswa, orang tua, alumni, mitra, dan masyarakat.</p>
+<p>Universitas Cokroaminoto Makassar adalah perguruan tinggi yang berakar pada nilai-nilai pendidikan tinggi Indonesia dan berdomisili di Makassar. Melalui portal ini, universitas menghadirkan informasi resmi mengenai profil, fakultas, program studi, struktur organisasi, berita dan kegiatan kampus, galeri, fasilitas, serta kontak yang dapat dihubungi oleh calon mahasiswa, mahasiswa, orang tua, alumni, mitra, dan masyarakat.</p>
 <p>Sebagai institusi pendidikan tinggi, universitas menyelenggarakan pendidikan, penelitian, dan pengabdian kepada masyarakat sebagai satu kesatuan Tri Dharma. Kegiatan akademik didukung oleh dosen, tenaga kependidikan, dan mahasiswa dalam lingkungan belajar yang menekankan integritas akademik, pengembangan keilmuan, serta kontribusi nyata bagi masyarakat.</p>
 <p>Halaman ini akan dilengkapi dengan uraian resmi mengenai sejarah, visi dan misi, tujuan, serta nilai institusi begitu dokumen resminya terverifikasi. Informasi pada portal ini dikelola melalui sistem informasi akademik dan diperbarui secara berkala oleh pengelola kampus.</p>
 HTML,
             'sejarah' => <<<'HTML'
-<p>Halaman ini akan menyajikan sejarah dan perkembangan Universitas Cokroaminoto Makassar:UCM secara kronologis berdasarkan dokumen resmi universitas.</p>
+<p>Halaman ini akan menyajikan sejarah dan perkembangan Universitas Cokroaminoto Makassar secara kronologis berdasarkan dokumen resmi universitas.</p>
 <p>Uraian sejarah meliputi latar belakang pendirian, tonggak-tonggak penting penyelenggaraan pendidikan, serta langkah-langkah pengembangan institusi dari masa ke masa. Seluruh tahun dan peristiwa yang dicantumkan pada halaman ini bersumber dari dokumen resmi yang terverifikasi.</p>
 HTML,
             'visi-misi' => <<<'HTML'
@@ -296,12 +423,12 @@ HTML,
 <p>Visi dan misi pada halaman ini akan dimuat persis sebagaimana tercantum dalam dokumen resmi universitas dan tidak diubah substansinya.</p>
 HTML,
             'tentang' => <<<'HTML'
-<p>Tentang Kami memperkenalkan Universitas Cokroaminoto Makassar:UCM sebagai perguruan tinggi yang berdomisili di Makassar dan menyelenggarakan pendidikan tinggi bagi masyarakat.</p>
+<p>Tentang Kami memperkenalkan Universitas Cokroaminoto Makassar sebagai perguruan tinggi yang berdomisili di Makassar dan menyelenggarakan pendidikan tinggi bagi masyarakat.</p>
 <p>Melalui portal ini, pengunjung dapat mengenal profil universitas, fakultas dan program studi, struktur organisasi, berita dan kegiatan kampus, serta informasi kontak resmi. Lingkungan akademik kampus diarahkan untuk mendukung kegiatan belajar mengajar, penelitian, dan pengabdian kepada masyarakat.</p>
 <p>Informasi yang lebih rinci mengenai sejarah, visi dan misi, serta profil pimpinan akan ditampilkan pada halaman-halaman profil begitu dokumen resminya terverifikasi.</p>
 HTML,
             'sambutan' => <<<'HTML'
-<p>Selamat datang di portal resmi Universitas Cokroaminoto Makassar:UCM.</p>
+<p>Selamat datang di portal resmi Universitas Cokroaminoto Makassar.</p>
 <p>Portal ini dihadirkan sebagai media informasi kampus yang memuat profil universitas, fakultas dan program studi, struktur organisasi, berita dan kegiatan, serta layanan informasi bagi sivitas akademika dan masyarakat. Kami berharap kehadiran portal ini memudahkan pengunjung memperoleh informasi resmi kampus secara cepat dan terpercaya.</p>
 <p>Sambutan pimpinan beserta nama dan jabatan resmi akan ditampilkan pada bagian ini setelah ditetapkan dan disetujui untuk dipublikasikan.</p>
 HTML,
@@ -317,7 +444,7 @@ HTML,
 <p><strong>Layanan Informasi Terpadu melalui SIAKA</strong> — Informasi akademik dan profil kampus dapat diakses melalui portal ini, didukung sistem informasi akademik yang dikelola kampus.</p>
 HTML,
             'kehidupan-kampus' => <<<'HTML'
-<p>Kehidupan kampus Universitas Cokroaminoto Makassar:UCM diwarnai kegiatan perkuliahan, diskusi keilmuan, serta aktivitas kemahasiswaan yang menjadi bagian dari proses pembelajaran.</p>
+<p>Kehidupan kampus Universitas Cokroaminoto Makassar diwarnai kegiatan perkuliahan, diskusi keilmuan, serta aktivitas kemahasiswaan yang menjadi bagian dari proses pembelajaran.</p>
 <p>Dokumentasi kegiatan kampus yang telah terverifikasi akan ditampilkan pada galeri dan halaman berita. Kegiatan yang belum terdokumentasi tidak ditampilkan sebagai representasi kehidupan kampus.</p>
 HTML,
             'faq' => <<<'HTML'

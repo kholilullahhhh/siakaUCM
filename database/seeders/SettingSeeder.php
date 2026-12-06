@@ -13,14 +13,14 @@ class SettingSeeder extends Seeder
             // General
             [
                 'key' => 'app_name',
-                'value' => 'Universitas Cokroaminoto Makassar:UCM',
+                'value' => 'Universitas Cokroaminoto Makassar',
                 'group' => 'general',
                 'type' => 'text',
                 'label' => 'Nama Aplikasi',
             ],
             [
                 'key' => 'app_description',
-                'value' => 'Sistem Informasi Akademik (SIAKA) Universitas Cokroaminoto Makassar:UCM.',
+                'value' => 'Sistem Informasi Akademik (SIAKA) Universitas Cokroaminoto Makassar.',
                 'group' => 'general',
                 'type' => 'textarea',
                 'label' => 'Deskripsi Aplikasi',

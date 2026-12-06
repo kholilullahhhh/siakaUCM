@@ -5,7 +5,7 @@
 @section('content')
    <x-landing.page-hero
       title="Fakultas & Program Studi"
-      subtitle="Daftar fakultas dan program studi aktif Universitas Cokroaminoto Makassar:UCM."
+      subtitle="Daftar fakultas dan program studi aktif Universitas Cokroaminoto Makassar."
       :items="[['label' => 'Beranda', 'url' => route('landing.home')], ['label' => 'Fakultas']]" />
 
    <section class="pl-section">

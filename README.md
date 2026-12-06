@@ -1,4 +1,4 @@
-# 🚀 Universitas Cokroaminoto Makassar:UCM
+# 🚀 Universitas Cokroaminoto Makassar
 
 A modern Laravel starter template designed with **Service Repository Pattern**, **Audit Trail**, and **Powerful File Management**. Optimized for enterprise scalability and developer productivity.
 
@@ -111,4 +111,4 @@ For Indonesian supporters:
 
 This project is open-sourced software licensed under the [MIT license](LICENSE).
 
-_© 2026 Universitas Cokroaminoto Makassar:UCM. Seluruh hak cipta dilindungi._
+_© 2026 Universitas Cokroaminoto Makassar. Seluruh hak cipta dilindungi._

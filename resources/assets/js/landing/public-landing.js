@@ -16,6 +16,19 @@ document.addEventListener('DOMContentLoaded', () => {
       window.addEventListener('scroll', onScroll, { passive: true });
    }
 
+   /* Reading progress bar at the very top */
+   const scrollProgress = document.getElementById('plScrollProgress');
+   if (scrollProgress) {
+      const updateProgress = () => {
+         const max = document.documentElement.scrollHeight - window.innerHeight;
+         const ratio = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+         scrollProgress.style.transform = `scaleX(${ratio})`;
+      };
+      updateProgress();
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress);
+   }
+
    /* Reveal on scroll */
    const revealItems = document.querySelectorAll('[data-reveal]');
    if (revealItems.length && 'IntersectionObserver' in window && !prefersReducedMotion) {
@@ -125,6 +138,20 @@ document.addEventListener('DOMContentLoaded', () => {
       dialog.querySelector('[data-pl-prev]')?.addEventListener('click', () => open((current - 1 + triggers.length) % triggers.length, lastTrigger));
       dialog.querySelector('[data-pl-next]')?.addEventListener('click', () => open((current + 1) % triggers.length, lastTrigger));
       dialog.addEventListener('close', () => lastTrigger?.focus());
+   }
+
+   /* Topbar search toggle */
+   const topSearchToggle = document.querySelector('[data-topsearch-toggle]');
+   const topSearch = document.getElementById('topSearch');
+   if (topSearchToggle && topSearch) {
+      topSearchToggle.addEventListener('click', () => {
+         const opening = topSearch.hidden;
+         topSearch.hidden = !opening;
+         topSearchToggle.setAttribute('aria-expanded', String(opening));
+         if (opening) {
+            document.getElementById('topSearchInput')?.focus();
+         }
+      });
    }
 
    /* Program level filter (jenjang) */

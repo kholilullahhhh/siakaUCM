@@ -19,12 +19,19 @@ class PublicNewsController extends Controller
     public function index()
     {
         $categoryId = request()->integer('category');
+        $search = trim((string) request()->query('q', ''));
 
         return view('pages.public.news-index', [
             'articles' => $this->newsRepository->published()
-                ->when($categoryId, fn ($q) => $q->where('news_category_id', $categoryId)),
+                ->when($categoryId, fn ($q) => $q->where('news_category_id', $categoryId))
+                ->when($search !== '', fn ($q) => $q->where(function ($inner) use ($search) {
+                    $inner->where('title', 'like', "%{$search}%")
+                        ->orWhere('excerpt', 'like', "%{$search}%")
+                        ->orWhere('content', 'like', "%{$search}%");
+                })),
             'categories' => $this->categoryRepository->all()->where('is_active', true),
             'selectedCategory' => $categoryId ?: null,
+            'search' => $search,
             'navigation' => $this->landingPublicService->navigation('header'),
         ]);
     }

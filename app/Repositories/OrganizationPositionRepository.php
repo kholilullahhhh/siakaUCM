@@ -29,7 +29,8 @@ class OrganizationPositionRepository extends BaseRepository implements Organizat
         $query = $this->model->newQuery()
             ->with([
                 'parent',
-                'appointments.person' => fn ($q) => $q->orderByDesc('start_date'),
+                'appointments' => fn ($q) => $q->orderByDesc('start_date'),
+                'appointments.person',
             ])
             ->where('organization_period_id', $periodId)
             ->orderBy('level')

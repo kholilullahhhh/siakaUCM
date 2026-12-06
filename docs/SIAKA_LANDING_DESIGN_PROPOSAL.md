@@ -1,6 +1,6 @@
 # SIAKA — Landing Page Design Proposal
 
-**Universitas Cokroaminoto Makassar:UCM — Sistem Informasi Akademik (SIAKA)**
+**Universitas Cokroaminoto Makassar — Sistem Informasi Akademik (SIAKA)**
 **Tanggal:** 6 Desember 2026
 **Tahap:** 1 (Audit), 2 (Proposal), dan 3 (Approval) selesai — implementasi visual Tahap 4–6 selesai pada 6 Desember 2026; lihat `docs/SIAKA_LANDING_IMPLEMENTATION_QA.md`. Palet dan aset foto masih bersifat sementara sampai data resmi tersedia (Proposal §11).
 

@@ -53,7 +53,7 @@ beforeEach(function () {
 test('public landing, profile and published news are accessible without login', function () {
     $this->get(route('landing.home'))
         ->assertOk()
-        ->assertSee('Selamat Datang di Universitas Cokroaminoto Makassar:UCM');
+        ->assertSee('Selamat Datang di Universitas Cokroaminoto Makassar');
 
     $this->get(route('landing.profile'))->assertOk()->assertSee('Profil Universitas');
     $this->get(route('landing.vision-mission'))->assertOk()->assertSee('Visi dan Misi');
@@ -258,7 +258,13 @@ test('content seeder downgrades placeholder content and creates verification dra
     $this->get(route('landing.home'))
         ->assertOk()
         ->assertSee('Ruang Belajar')
+        ->assertSee('Jelajah UCM')
+        ->assertSee('Lukman Daris')
         ->assertDontSee('href="'.route('landing.profile').'"', false);
+
+    $this->get(route('landing.organization-chart'))
+        ->assertOk()
+        ->assertSee('Lukman Daris');
 });
 
 test('contact page renders the question form with verification notice', function () {

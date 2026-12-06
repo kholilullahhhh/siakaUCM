@@ -29,7 +29,7 @@
       content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
 
    <title>@yield('title') |
-      {{ config('variables.templateName') ? config('variables.templateName') : 'Universitas Cokroaminoto Makassar:UCM' }} -
+      {{ config('variables.templateName') ? config('variables.templateName') : 'Universitas Cokroaminoto Makassar' }} -
       {{ config('variables.templateSuffix') ? config('variables.templateSuffix') : '' }}</title>
    <meta name="description"
       content="{{ $__env->yieldContent('meta-description') ?: (config('variables.templateDescription') ?: '') }}" />
@@ -59,7 +59,7 @@
       <!-- Public landing assets -->
       <link rel="preconnect" href="https://fonts.googleapis.com">
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-      <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+      <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&amp;display=swap" rel="stylesheet">
       @vite(['resources/css/design-tokens.css', 'resources/assets/css/landing/public-landing.css'])
       <meta property="og:type" content="website">
       <meta property="og:site_name" content="{{ get_setting('landing.site_name', config('variables.templateName')) }}">
@@ -72,7 +72,7 @@
       <meta name="twitter:card" content="summary_large_image">
       @php
          $ldAddress = get_setting('landing.contact_address', '');
-         $ld = ['@context' => 'https://schema.org', '@type' => 'CollegeOrUniversity', 'name' => get_setting('landing.site_name', 'Universitas Cokroaminoto Makassar:UCM'), 'url' => url('/')];
+         $ld = ['@context' => 'https://schema.org', '@type' => 'CollegeOrUniversity', 'name' => get_setting('landing.site_name', 'Universitas Cokroaminoto Makassar'), 'url' => url('/')];
          if ($ldAddress && ! str_contains(strtolower($ldAddress), 'belum terverifikasi')) {
              $ld['address'] = ['@type' => 'PostalAddress', 'streetAddress' => $ldAddress, 'addressLocality' => 'Makassar', 'addressCountry' => 'ID'];
          }

@@ -117,9 +117,9 @@ class LandingPageSeeder extends Seeder
         }
 
         $settings = [
-            'landing.site_name' => 'Universitas Cokroaminoto Makassar:UCM',
+            'landing.site_name' => 'Universitas Cokroaminoto Makassar',
             'landing.tagline' => 'Sistem Informasi Akademik',
-            'landing.description' => 'Website profil resmi Universitas Cokroaminoto Makassar:UCM. Konten awal masih placeholder dan menunggu verifikasi data resmi.',
+            'landing.description' => 'Website profil resmi Universitas Cokroaminoto Makassar. Konten awal masih placeholder dan menunggu verifikasi data resmi.',
             'landing.contact_address' => 'Alamat belum terverifikasi',
             'landing.contact_phone' => 'Belum terverifikasi',
             'landing.contact_email' => 'Belum terverifikasi',
@@ -131,10 +131,10 @@ class LandingPageSeeder extends Seeder
             'landing.social_youtube' => null,
             'landing.social_x' => null,
             'landing.social_linkedin' => null,
-            'landing.footer_text' => 'Portal informasi resmi Universitas Cokroaminoto Makassar:UCM.',
-            'landing.copyright_text' => '© '.date('Y').' Universitas Cokroaminoto Makassar:UCM. Seluruh hak cipta dilindungi.',
-            'landing.seo_title' => 'Universitas Cokroaminoto Makassar:UCM',
-            'landing.seo_description' => 'Website profil resmi Universitas Cokroaminoto Makassar:UCM.',
+            'landing.footer_text' => 'Portal informasi resmi Universitas Cokroaminoto Makassar.',
+            'landing.copyright_text' => '© '.date('Y').' Universitas Cokroaminoto Makassar. Seluruh hak cipta dilindungi.',
+            'landing.seo_title' => 'Universitas Cokroaminoto Makassar',
+            'landing.seo_description' => 'Website profil resmi Universitas Cokroaminoto Makassar.',
             'landing.og_image' => null,
             'landing.twitter_handle' => null,
             'landing.cache_version' => '1',
@@ -172,7 +172,7 @@ class LandingPageSeeder extends Seeder
         }
 
         HeroSlide::firstOrCreate(
-            ['title' => 'Selamat Datang di Universitas Cokroaminoto Makassar:UCM'],
+            ['title' => 'Selamat Datang di Universitas Cokroaminoto Makassar'],
             [
                 'subtitle' => 'Website profil resmi (placeholder)',
                 'description' => 'Konten hero awal untuk pengujian tampilan. Silakan admin memperbarui dengan materi resmi universitas.',

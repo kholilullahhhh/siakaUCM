@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Universitas Cokroaminoto Makassar:UCM'),
+    'name' => env('APP_NAME', 'Universitas Cokroaminoto Makassar'),
 
     /*
     |--------------------------------------------------------------------------

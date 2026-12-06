@@ -1,6 +1,6 @@
 # SIAKA — Landing Page Assets
 
-**Universitas Cokroaminoto Makassar:UCM**
+**Universitas Cokroaminoto Makassar**
 **Tanggal:** 6 Desember 2026
 **Status: INVENTARISASI & RENCANA — belum ada aset resmi yang terverifikasi di repository.** Tiga ilustrasi stok CC0 sudah dipasang sebagai fallback hero/profil (§5); foto resmi kampus tetap menunggu pemberian universitas.
 

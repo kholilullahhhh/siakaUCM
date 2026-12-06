@@ -314,8 +314,8 @@ class AppServiceProvider extends ServiceProvider
 
         config([
             'variables' => [
-                'templateName' => $settingService->get('app_name', 'Universitas Cokroaminoto Makassar:UCM'),
-                'templateDescription' => $settingService->get('app_description', 'Sistem Informasi Akademik (SIAKA) Universitas Cokroaminoto Makassar:UCM'),
+                'templateName' => $settingService->get('app_name', 'Universitas Cokroaminoto Makassar'),
+                'templateDescription' => $settingService->get('app_description', 'Sistem Informasi Akademik (SIAKA) Universitas Cokroaminoto Makassar'),
                 'templateKeyword' => $settingService->get('app_keywords', 'laravel, dashboard'),
                 'templateLogo' => $settingService->get('app_logo'),
                 'templateFavicon' => $settingService->get('app_favicon'),
@@ -324,9 +324,9 @@ class AppServiceProvider extends ServiceProvider
                 'templatePrefix' => '',
                 'templateSuffix' => '',
                 'templateDomain' => 'localhost',
-                'templateAuthor' => 'Universitas Cokroaminoto Makassar:UCM',
+                'templateAuthor' => 'Universitas Cokroaminoto Makassar',
                 'templateAuthorUrl' => '#',
-                'creatorName' => 'Universitas Cokroaminoto Makassar:UCM',
+                'creatorName' => 'Universitas Cokroaminoto Makassar',
                 'creatorUrl' => '#',
                 'documentation' => 'https://demos.pixinvent.com/materialize-html-admin-template/documentation/',
                 'contactEmail' => $settingService->get('contact_email'),

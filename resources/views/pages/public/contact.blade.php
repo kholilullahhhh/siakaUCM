@@ -86,6 +86,11 @@
             </x-ui.alert>
          @endif
 
+         <div class="pl-map-embed mt-4" data-reveal>
+            <iframe title="Peta lokasi Universitas Cokroaminoto Makassar" src="https://www.openstreetmap.org/export/embed.html?bbox=119.4898%2C-5.1406%2C119.5218%2C-5.1086&layer=mapnik&marker=-5.1246298%2C119.5058043" loading="lazy"></iframe>
+            <p class="pl-caption">Peta wilayah Jl. Perintis Kemerdekaan, Tamalanrea, Makassar — titik perkiraan dari alamat yang sedang dikonfirmasi; titik pasti kampus menunggu konfirmasi.</p>
+         </div>
+
          <form id="contactForm" class="pl-filter-bar mt-4" data-contact-email="{{ $unverified($email) ? '' : $email }}" data-reveal>
             <h2 class="h5 mb-3">Formulir Pertanyaan</h2>
             <div class="row g-3">

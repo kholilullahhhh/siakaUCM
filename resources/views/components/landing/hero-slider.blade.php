@@ -1,6 +1,6 @@
 @props(['slides', 'accreditation' => null])
 @php
-   $siteName = get_setting('landing.site_name', 'Universitas Cokroaminoto Makassar:UCM');
+   $siteName = get_setting('landing.site_name', 'Universitas Cokroaminoto Makassar');
    $tagline = get_setting('landing.tagline', '');
    $dashboardUrl = auth()->check() ? route('dashboard') : route('login');
    $dashboardLabel = auth()->check() ? 'Dashboard' : 'Masuk SIAKA';

@@ -1,6 +1,6 @@
 # SIAKA — Landing Page Implementation & Visual QA
 
-**Universitas Cokroaminoto Makassar:UCM**
+**Universitas Cokroaminoto Makassar**
 **Tanggal:** 6 Desember 2026
 **Status:** Tahap 3 (approval) diberikan pengguna; Tahap 4 (implementasi), Tahap 5 (QA), dan Tahap 6 (dokumentasi) selesai pada tanggal di atas.
 Dokumen induk: `docs/SIAKA_LANDING_DESIGN_PROPOSAL.md`, `docs/SIAKA_LANDING_DESIGN_SYSTEM.md`, `docs/SIAKA_LANDING_ASSETS.md`.

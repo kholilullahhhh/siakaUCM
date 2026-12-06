@@ -11,13 +11,13 @@
    @if ($item->children->isNotEmpty())
       <li class="nav-item dropdown">
          <a class="nav-link dropdown-toggle {{ $isActive ? 'active' : '' }}" href="{{ $href }}" role="button" data-bs-toggle="dropdown" aria-expanded="false" @if ($isActive) aria-current="page" @endif>{{ $item->label }}</a>
-         <ul class="dropdown-menu">
-            @include('layouts.sections.navbar.partials.landing-nav-items', ['items' => $item->children])
+         <ul class="dropdown-menu {{ $item->children->count() >= 3 ? 'pl-mega-menu' : '' }}">
+            @include('layouts.sections.navbar.partials.landing-nav-items', ['items' => $item->children, 'inDropdown' => true])
          </ul>
       </li>
    @else
       <li class="nav-item">
-         <a class="nav-link {{ $isActive ? 'active' : '' }}" href="{{ $href }}" @if ($isActive) aria-current="page" @endif @if ($item->target === '_blank') target="_blank" rel="noopener" @endif>{{ $item->label }}</a>
+         <a class="{{ ($inDropdown ?? false) ? 'dropdown-item' : 'nav-link' }} {{ $isActive ? 'active' : '' }}" href="{{ $href }}" @if ($isActive) aria-current="page" @endif @if ($item->target === '_blank') target="_blank" rel="noopener" @endif>{{ $item->label }}</a>
       </li>
    @endif
 @empty
