@@ -58,6 +58,8 @@ export default defineConfig({
         'resources/css/app.css',
         'resources/assets/css/demo.css',
         'resources/assets/css/siaka-compact.css',
+        'resources/assets/css/landing/public-landing.css',
+        'resources/assets/js/landing/public-landing.js',
         'resources/js/app.js',
         ...pageJsFiles,
         ...vendorJsFiles,

@@ -12,6 +12,7 @@ use App\Repositories\AttendanceRepository;
 use App\Repositories\AttendanceSessionRepository;
 use App\Repositories\BillingTypeRepository;
 use App\Repositories\BuildingRepository;
+use App\Repositories\CampusFacilityRepository;
 use App\Repositories\ClassOfferingRepository;
 use App\Repositories\ClassParticipantRepository;
 use App\Repositories\ClassTypeRepository;
@@ -22,9 +23,21 @@ use App\Repositories\CurriculumCourseRepository;
 use App\Repositories\CurriculumRepository;
 use App\Repositories\DashboardRepository;
 use App\Repositories\FacultyRepository;
+use App\Repositories\GalleryCategoryRepository;
+use App\Repositories\GalleryItemRepository;
 use App\Repositories\GradeScaleRepository;
+use App\Repositories\HeroSlideRepository;
+use App\Repositories\LandingPageRepository;
+use App\Repositories\LandingStatRepository;
 use App\Repositories\LecturerRepository;
 use App\Repositories\MenuRepository;
+use App\Repositories\NavigationItemRepository;
+use App\Repositories\NewsArticleRepository;
+use App\Repositories\NewsCategoryRepository;
+use App\Repositories\OrganizationAppointmentRepository;
+use App\Repositories\OrganizationPeriodRepository;
+use App\Repositories\OrganizationPersonRepository;
+use App\Repositories\OrganizationPositionRepository;
 use App\Repositories\PaymentRecordRepository;
 use App\Repositories\ProductsRepository;
 use App\Repositories\RoleRepository;
@@ -228,6 +241,19 @@ class AppServiceProvider extends ServiceProvider
             \App\Contracts\Repositories\DashboardRepository::class,
             DashboardRepository::class
         );
+        $this->app->bind(\App\Contracts\Repositories\LandingPageRepository::class, LandingPageRepository::class);
+        $this->app->bind(\App\Contracts\Repositories\HeroSlideRepository::class, HeroSlideRepository::class);
+        $this->app->bind(\App\Contracts\Repositories\LandingStatRepository::class, LandingStatRepository::class);
+        $this->app->bind(\App\Contracts\Repositories\NewsCategoryRepository::class, NewsCategoryRepository::class);
+        $this->app->bind(\App\Contracts\Repositories\NewsArticleRepository::class, NewsArticleRepository::class);
+        $this->app->bind(\App\Contracts\Repositories\GalleryCategoryRepository::class, GalleryCategoryRepository::class);
+        $this->app->bind(\App\Contracts\Repositories\GalleryItemRepository::class, GalleryItemRepository::class);
+        $this->app->bind(\App\Contracts\Repositories\CampusFacilityRepository::class, CampusFacilityRepository::class);
+        $this->app->bind(\App\Contracts\Repositories\NavigationItemRepository::class, NavigationItemRepository::class);
+        $this->app->bind(\App\Contracts\Repositories\OrganizationPeriodRepository::class, OrganizationPeriodRepository::class);
+        $this->app->bind(\App\Contracts\Repositories\OrganizationPersonRepository::class, OrganizationPersonRepository::class);
+        $this->app->bind(\App\Contracts\Repositories\OrganizationPositionRepository::class, OrganizationPositionRepository::class);
+        $this->app->bind(\App\Contracts\Repositories\OrganizationAppointmentRepository::class, OrganizationAppointmentRepository::class);
     }
 
     /**
@@ -288,8 +314,8 @@ class AppServiceProvider extends ServiceProvider
 
         config([
             'variables' => [
-                'templateName' => $settingService->get('app_name', 'Base Laravel'),
-                'templateDescription' => $settingService->get('app_description', 'Base project builder'),
+                'templateName' => $settingService->get('app_name', 'Universitas Cokroaminoto Makassar:UCM'),
+                'templateDescription' => $settingService->get('app_description', 'Sistem Informasi Akademik (SIAKA) Universitas Cokroaminoto Makassar:UCM'),
                 'templateKeyword' => $settingService->get('app_keywords', 'laravel, dashboard'),
                 'templateLogo' => $settingService->get('app_logo'),
                 'templateFavicon' => $settingService->get('app_favicon'),
@@ -298,9 +324,9 @@ class AppServiceProvider extends ServiceProvider
                 'templatePrefix' => '',
                 'templateSuffix' => '',
                 'templateDomain' => 'localhost',
-                'templateAuthor' => 'Ooka Pratama',
+                'templateAuthor' => 'Universitas Cokroaminoto Makassar:UCM',
                 'templateAuthorUrl' => '#',
-                'creatorName' => 'Ooka Pratama',
+                'creatorName' => 'Universitas Cokroaminoto Makassar:UCM',
                 'creatorUrl' => '#',
                 'documentation' => 'https://demos.pixinvent.com/materialize-html-admin-template/documentation/',
                 'contactEmail' => $settingService->get('contact_email'),

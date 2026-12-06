@@ -29,16 +29,16 @@
       content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
 
    <title>@yield('title') |
-      {{ config('variables.templateName') ? config('variables.templateName') : 'TemplateName' }} -
-      {{ config('variables.templateSuffix') ? config('variables.templateSuffix') : 'TemplateSuffix' }}</title>
+      {{ config('variables.templateName') ? config('variables.templateName') : 'Universitas Cokroaminoto Makassar:UCM' }} -
+      {{ config('variables.templateSuffix') ? config('variables.templateSuffix') : '' }}</title>
    <meta name="description"
-      content="{{ config('variables.templateDescription') ? config('variables.templateDescription') : '' }}" />
+      content="{{ $__env->yieldContent('meta-description') ?: (config('variables.templateDescription') ?: '') }}" />
    <meta name="keywords"
       content="{{ config('variables.templateKeyword') ? config('variables.templateKeyword') : '' }}">
    <!-- laravel CRUD token -->
    <meta name="csrf-token" content="{{ csrf_token() }}">
    <!-- Canonical SEO -->
-   <link rel="canonical" href="{{ config('variables.productPage') ? config('variables.productPage') : '' }}">
+   <link rel="canonical" href="{{ !empty($isPublicLanding) ? url()->current() : (config('variables.productPage') ?: '') }}">
    <!-- Favicon -->
    <link rel="icon" type="image/x-icon"
       href="{{ config('variables.templateFavicon') ? asset('storage/' . config('variables.templateFavicon')) : asset('assets/img/favicon/favicon.ico') }}" />
@@ -52,8 +52,25 @@
    <!-- $isFront is used to append the front layout scriptsIncludes only on the front layout otherwise the variable will be blank -->
    @include('layouts/sections/scriptsIncludes' . $isFront)
 
-   <!-- SIAKA compact layout: loaded last so a normal refresh uses the newest hashed CSS -->
-   @vite(['resources/assets/css/siaka-compact.css'])
+   @if (empty($isPublicLanding))
+      <!-- SIAKA compact layout (admin only): loaded last so a normal refresh uses the newest hashed CSS -->
+      @vite(['resources/assets/css/siaka-compact.css'])
+   @else
+      <!-- Public landing assets -->
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap" rel="stylesheet">
+      @vite(['resources/assets/css/landing/public-landing.css'])
+      <meta property="og:type" content="website">
+      <meta property="og:site_name" content="{{ get_setting('landing.site_name', config('variables.templateName')) }}">
+      <meta property="og:title" content="@yield('title') | {{ get_setting('landing.site_name', config('variables.templateName')) }}">
+      <meta property="og:description" content="{{ $__env->yieldContent('meta-description') ?: get_setting('landing.seo_description', get_setting('landing.description', '')) }}">
+      <meta property="og:url" content="{{ url()->current() }}">
+      @if (get_setting('landing.og_image'))
+         <meta property="og:image" content="{{ asset('storage/'.get_setting('landing.og_image')) }}">
+      @endif
+      <meta name="twitter:card" content="summary_large_image">
+   @endif
 </head>
 
 <body>

@@ -77,7 +77,7 @@
                   @include('_partials.macros', ['width' => 25, 'withbg' => 'var(--bs-primary)'])
                @endif
             </span>
-            <span class="app-brand-text demo menu-text fw-semibold ms-2">{{ config('variables.templateName') }}</span>
+            <span class="app-brand-text demo menu-text fw-semibold ms-2">SIAKA UCM</span>
          </a>
 
          <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">

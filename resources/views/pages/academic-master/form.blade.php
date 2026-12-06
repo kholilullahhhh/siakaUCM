@@ -2,6 +2,10 @@
 
 @section('title', ($data ? 'Edit ' : 'Tambah ') . $title)
 
+@section('vendor-style')
+   @vite(['resources/assets/vendor/libs/quill/editor.scss'])
+@endsection
+
 @section('content')
    @php
       $isEdit = $data !== null;
@@ -74,7 +78,7 @@
                                  <div class="form-text">File saat ini: {{ $value }}</div>
                               @endif
                            @elseif ($type === 'textarea')
-                              <textarea class="form-control @error($name) is-invalid @enderror" id="{{ $name }}"
+                              <textarea class="form-control {{ $field['class'] ?? '' }} @error($name) is-invalid @enderror" id="{{ $name }}"
                                  name="{{ $name }}" rows="{{ $field['rows'] ?? 3 }}"
                                  placeholder="{{ $field['placeholder'] ?? '' }}" @required($required)>{{ $value }}</textarea>
                            @elseif ($type === 'select')
@@ -117,4 +121,26 @@
          </div>
       </div>
    </div>
+@endsection
+
+@section('page-script')
+   @vite(['resources/assets/vendor/libs/quill/quill.js'])
+   <script>
+      window.addEventListener('load', function () {
+         if (!window.Quill) return;
+         document.querySelectorAll('.quill-editor').forEach(function (textarea) {
+            const container = document.createElement('div');
+            container.innerHTML = textarea.value;
+            textarea.style.display = 'none';
+            textarea.parentNode.insertBefore(container, textarea);
+            const editor = new Quill(container, { theme: 'snow' });
+            const form = textarea.form;
+            if (form) {
+               form.addEventListener('submit', function () {
+                  textarea.value = editor.root.innerHTML;
+               });
+            }
+         });
+      });
+   </script>
 @endsection

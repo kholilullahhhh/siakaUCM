@@ -94,7 +94,7 @@ class DashboardService
         return [
             'user' => $user,
             'greeting_name' => $user->name,
-            'university_name' => 'Universitas Cokroaminoto Makassar',
+            'university_name' => 'Universitas Cokroaminoto Makassar:UCM',
             'active_semester' => $activeSemester,
             'selected_semester' => $selectedSemester,
             'filters' => [

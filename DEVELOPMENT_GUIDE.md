@@ -1,6 +1,6 @@
 # 🛠 Feature Development Guide
 
-This guide explains the detailed steps for adding new features to this **Base Laravel Template**, following the implemented _Service-Repository Pattern_ architecture.
+This guide explains the detailed steps for adding new features to this **Universitas Cokroaminoto Makassar:UCM (SIAKA)**, following the implemented _Service-Repository Pattern_ architecture.
 
 ---
 

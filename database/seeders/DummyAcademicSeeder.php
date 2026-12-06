@@ -80,11 +80,11 @@ class DummyAcademicSeeder extends Seeder
 
             $facultyTi = Faculty::firstOrCreate(
                 ['code' => 'DUMMYFT'],
-                ['name' => 'Fakultas Teknik (Dummy)', 'dean_name' => 'Prof. Dummy Teknik', 'is_active' => true]
+                ['name' => 'Fakultas Teknik (Dummy)', 'slug' => 'fakultas-teknik-dummy', 'dean_name' => 'Prof. Dummy Teknik', 'is_active' => true]
             );
             $facultySi = Faculty::firstOrCreate(
                 ['code' => 'DUMMYFS'],
-                ['name' => 'Fakultas Sains (Dummy)', 'dean_name' => 'Prof. Dummy Sains', 'is_active' => true]
+                ['name' => 'Fakultas Sains (Dummy)', 'slug' => 'fakultas-sains-dummy', 'dean_name' => 'Prof. Dummy Sains', 'is_active' => true]
             );
 
             $programTi = StudyProgram::firstOrCreate(
@@ -93,6 +93,7 @@ class DummyAcademicSeeder extends Seeder
                     'faculty_id' => $facultyTi->id,
                     'academic_level_id' => $level->id,
                     'name' => 'Teknik Informatika (Dummy)',
+                    'slug' => 'teknik-informatika-dummy',
                     'head_name' => 'Dr. Ketua TI Dummy',
                     'accreditation' => 'Baik (Dummy)',
                     'total_sks_required' => 6,
@@ -105,6 +106,7 @@ class DummyAcademicSeeder extends Seeder
                     'faculty_id' => $facultySi->id,
                     'academic_level_id' => $level->id,
                     'name' => 'Sistem Informasi (Dummy)',
+                    'slug' => 'sistem-informasi-dummy',
                     'head_name' => 'Dr. Ketua SI Dummy',
                     'accreditation' => 'Baik (Dummy)',
                     'total_sks_required' => 6,

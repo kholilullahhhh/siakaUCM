@@ -1,0 +1,72 @@
+@php
+   $siteName = get_setting('landing.site_name', 'Universitas Cokroaminoto Makassar:UCM');
+   $footerText = get_setting('landing.footer_text', '');
+   $copyrightText = get_setting('landing.copyright_text', '© '.date('Y').' '.$siteName.'. Seluruh hak cipta dilindungi.');
+   $unverified = fn ($value) => ! $value || str_contains(strtolower((string) $value), 'belum terverifikasi');
+   $address = get_setting('landing.contact_address', '');
+   $phone = get_setting('landing.contact_phone', '');
+   $email = get_setting('landing.contact_email', '');
+   $website = get_setting('landing.contact_website', '');
+@endphp
+<footer class="pl-footer">
+   <div class="container">
+      <div class="row g-4">
+         <div class="col-lg-4 col-md-6">
+            <span class="pl-eyebrow">{{ $siteName }}</span>
+            @if ($footerText)
+               <p class="mb-3">{{ $footerText }}</p>
+            @endif
+            <div class="d-flex gap-2">
+               @foreach (['facebook' => 'ri-facebook-fill', 'instagram' => 'ri-instagram-line', 'youtube' => 'ri-youtube-fill', 'x' => 'ri-twitter-x-line', 'linkedin' => 'ri-linkedin-fill'] as $social => $icon)
+                  @if (get_setting('landing.social_'.$social))
+                     <a class="pl-social" href="{{ get_setting('landing.social_'.$social) }}" target="_blank" rel="noopener" aria-label="{{ ucfirst($social) }} {{ $siteName }}"><i class="{{ $icon }}" aria-hidden="true"></i></a>
+                  @endif
+               @endforeach
+            </div>
+         </div>
+         <div class="col-lg-2 col-md-6">
+            <h3>Navigasi</h3>
+            <ul class="pl-footer-list">
+               <li><a href="{{ route('landing.profile') }}">Profil Universitas</a></li>
+               <li><a href="{{ route('landing.vision-mission') }}">Visi &amp; Misi</a></li>
+               <li><a href="{{ route('landing.faculties.index') }}">Fakultas</a></li>
+               <li><a href="{{ route('landing.study-programs.index') }}">Program Studi</a></li>
+               <li><a href="{{ route('landing.organization-chart') }}">Struktur Organisasi</a></li>
+               <li><a href="{{ route('landing.news.index') }}">Berita</a></li>
+               <li><a href="{{ route('landing.gallery.index') }}">Galeri</a></li>
+            </ul>
+         </div>
+         <div class="col-lg-3 col-md-6">
+            <h3>SIAKA</h3>
+            <p class="mb-3">Akses layanan akademik untuk dosen dan mahasiswa melalui portal Sistem Informasi Akademik.</p>
+            <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="btn-pl btn-pl-accent btn-pl-sm text-decoration-none">
+               <i class="ri-login-box-line" aria-hidden="true"></i> Masuk SIAKA
+            </a>
+         </div>
+         <div class="col-lg-3 col-md-6">
+            <h3>Kontak</h3>
+            <ul class="pl-footer-list">
+               @unless ($unverified($address))
+                  <li><span><i class="ri-map-pin-line me-2" aria-hidden="true"></i>{{ $address }}</span></li>
+               @endunless
+               @unless ($unverified($phone))
+                  <li><a href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}"><i class="ri-phone-line me-2" aria-hidden="true"></i>{{ $phone }}</a></li>
+               @endunless
+               @unless ($unverified($email))
+                  <li><a href="mailto:{{ $email }}"><i class="ri-mail-line me-2" aria-hidden="true"></i>{{ $email }}</a></li>
+               @endunless
+               @unless ($unverified($website))
+                  <li><a href="{{ $website }}" target="_blank" rel="noopener"><i class="ri-global-line me-2" aria-hidden="true"></i>{{ $website }}</a></li>
+               @endunless
+               @if ($unverified($address) && $unverified($phone) && $unverified($email) && $unverified($website))
+                  <li><a href="{{ route('landing.contact') }}">Hubungi kami</a></li>
+               @endif
+            </ul>
+         </div>
+      </div>
+      <div class="pl-footer-bottom d-flex flex-wrap justify-content-between gap-2">
+         <span>{{ $copyrightText }}</span>
+         <a href="{{ route('landing.sitemap') }}">Sitemap</a>
+      </div>
+   </div>
+</footer>

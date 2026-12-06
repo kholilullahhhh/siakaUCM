@@ -1,4 +1,4 @@
-# 🚀 Base Laravel Feature Guide
+# 🚀 Universitas Cokroaminoto Makassar:UCM Feature Guide
 
 This documentation explains the main features available in this template and how to use them to speed up your application development.
 
@@ -210,4 +210,4 @@ Built-in tools to ensure the application is running smoothly.
 
 ---
 
-_Base Laravel - Created by Ooka Pratama_
+_Universitas Cokroaminoto Makassar:UCM_

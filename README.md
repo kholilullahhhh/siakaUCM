@@ -1,4 +1,4 @@
-# 🚀 Base Laravel - Enterprise Ready Template
+# 🚀 Universitas Cokroaminoto Makassar:UCM
 
 A modern Laravel starter template designed with **Service Repository Pattern**, **Audit Trail**, and **Powerful File Management**. Optimized for enterprise scalability and developer productivity.
 
@@ -111,4 +111,4 @@ For Indonesian supporters:
 
 This project is open-sourced software licensed under the [MIT license](LICENSE).
 
-_Developed with ❤️ by [Ooka Pratama](https://github.com/ookapratama)_
+_© 2026 Universitas Cokroaminoto Makassar:UCM. Seluruh hak cipta dilindungi._

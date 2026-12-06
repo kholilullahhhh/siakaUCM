@@ -15,10 +15,12 @@ class StudyProgram extends Model
         'academic_level_id',
         'code',
         'name',
+        'slug',
         'head_name',
         'accreditation',
         'total_sks_required',
         'description',
+        'image_path',
         'is_active',
     ];
 
@@ -65,5 +67,10 @@ class StudyProgram extends Model
     public function classOfferings()
     {
         return $this->hasMany(ClassOffering::class);
+    }
+
+    public function scopePublicActive($query)
+    {
+        return $query->where('is_active', true)->whereNotNull('slug');
     }
 }

@@ -1,8 +1,8 @@
 {
     "openapi": "3.0.0",
     "info": {
-        "title": "Base Laravel API Documentation",
-        "description": "Dokumentasi API untuk Base Laravel Template. Gunakan Bearer Token untuk otentikasi jika diperlukan.",
+        "title": "Universitas Cokroaminoto Makassar:UCM API Documentation",
+        "description": "Dokumentasi API untuk Universitas Cokroaminoto Makassar:UCM. Gunakan Bearer Token untuk otentikasi jika diperlukan.",
         "contact": {
             "email": "admin@example.com"
         },

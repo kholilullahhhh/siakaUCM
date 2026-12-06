@@ -170,7 +170,15 @@
                            </td>
                         @endforeach
                         <td class="text-center">
-                           <div class="d-flex justify-content-center gap-1">
+                           <div class="d-flex justify-content-center gap-1 flex-wrap">
+                               @if (\Illuminate\Support\Facades\Route::has($route . '.publish') && isset($item->status))
+                                  @if ($item->status !== 'published')
+                                     <form action="{{ route($route . '.publish', $item) }}" method="POST">@csrf<button type="submit" class="btn btn-sm btn-success" title="Publikasikan"><i class="ri-upload-line"></i></button></form>
+                                  @else
+                                     <form action="{{ route($route . '.unpublish', $item) }}" method="POST">@csrf<button type="submit" class="btn btn-sm btn-warning" title="Kembalikan ke draft"><i class="ri-download-line"></i></button></form>
+                                  @endif
+                                  <form action="{{ route($route . '.archive', $item) }}" method="POST" onsubmit="return confirm('Arsipkan konten ini?')">@csrf<button type="submit" class="btn btn-sm btn-outline-secondary" title="Arsipkan"><i class="ri-archive-line"></i></button></form>
+                               @endif
                               @if (\Illuminate\Support\Facades\Route::has($route . '.edit'))<a href="{{ route($route . '.edit', $item) }}"
                                  class="btn btn-sm btn-icon btn-text-primary" data-bs-toggle="tooltip" title="Edit">
                                  <i class="ri-pencil-line ri-20px"></i>@endif

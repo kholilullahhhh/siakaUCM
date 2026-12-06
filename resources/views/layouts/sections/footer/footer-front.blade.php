@@ -75,9 +75,8 @@
     <div class="container d-flex flex-wrap justify-content-between flex-md-row flex-column text-center text-md-start">
       <div class="mb-2 mb-md-0">
         <span class="footer-text">©
-          <script>document.write(new Date().getFullYear());</script>, Made with <i class="tf-icons ri-heart-fill text-danger"></i> by
+          <script>document.write(new Date().getFullYear());</script>, Universitas Cokroaminoto Makassar:UCM. Seluruh hak cipta dilindungi.
         </span>
-        <a href="{{config('variables.creatorUrl')}}" target="_blank" class="footer-link fw-medium footer-theme-link">{{config('variables.creatorName')}}</a>
       </div>
       <div>
         <a href="{{config('variables.githubUrl')}}" class="footer-link me-4" target="_blank"><i class="ri-github-fill"></i></a>

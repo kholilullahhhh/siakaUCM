@@ -25,6 +25,9 @@ class CheckPermission
             'destroy' => 'delete',
             'health' => 'read',
             'backup' => 'create',
+            'publish' => 'update',
+            'unpublish' => 'update',
+            'archive' => 'update',
         ];
 
         // Full route-name map, checked before the suffix map
@@ -78,6 +81,8 @@ class CheckPermission
             'reports.lecturers.export' => 'read',
             'reports.academic.export' => 'read',
             'reports.finance.export' => 'read',
+            'organization-chart.move' => 'update',
+            'organization-periods.copy' => 'create',
             'settings.clear-cache' => 'update',
             'activity-log.data' => 'read',
             'activity-log.statistics' => 'read',

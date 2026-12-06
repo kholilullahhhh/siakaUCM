@@ -373,7 +373,7 @@
               <div class="d-flex overflow-hidden">
                 <div class="chat-message-wrapper flex-grow-1">
                   <div class="chat-message-text">
-                    <p class="mb-0">{{ config('variables.templateName') ? config('variables.templateName') : 'TemplateName' }} has all the components you'll ever need in a app.</p>
+                    <p class="mb-0">{{ config('variables.templateName') ? config('variables.templateName') : 'Universitas Cokroaminoto Makassar:UCM' }} has all the components you'll ever need in a app.</p>
                   </div>
                   <div class="text-end text-muted mt-1">
                     <i class='ri-check-double-line ri-14px text-success me-1'></i>
@@ -475,7 +475,7 @@
                 </div>
                 <div class="chat-message-wrapper flex-grow-1">
                   <div class="chat-message-text">
-                    <p class="mb-0">Do you have design files for {{ config('variables.templateName') ? config('variables.templateName') : 'TemplateName' }}?</p>
+                    <p class="mb-0">Do you have design files for {{ config('variables.templateName') ? config('variables.templateName') : 'Universitas Cokroaminoto Makassar:UCM' }}?</p>
                   </div>
                   <div class="text-muted mt-1">
                     <small>10:15 AM</small>

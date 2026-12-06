@@ -13,8 +13,11 @@ class Faculty extends Model
     protected $fillable = [
         'code',
         'name',
+        'slug',
         'dean_name',
         'description',
+        'image_path',
+        'website',
         'is_active',
     ];
 
@@ -30,5 +33,10 @@ class Faculty extends Model
     public function users()
     {
         return $this->hasMany(User::class);
+    }
+
+    public function scopePublicActive($query)
+    {
+        return $query->where('is_active', true)->whereNotNull('slug');
     }
 }

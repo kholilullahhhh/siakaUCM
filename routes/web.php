@@ -10,6 +10,7 @@ use App\Http\Controllers\AttendanceSessionController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BillingTypeController;
 use App\Http\Controllers\BuildingController;
+use App\Http\Controllers\CampusFacilityController;
 use App\Http\Controllers\ClassOfferingController;
 use App\Http\Controllers\ClassParticipantController;
 use App\Http\Controllers\ClassTypeController;
@@ -20,15 +21,36 @@ use App\Http\Controllers\CurriculumController;
 use App\Http\Controllers\CurriculumCourseController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FacultyController;
+use App\Http\Controllers\GalleryCategoryController;
+use App\Http\Controllers\GalleryItemController;
 use App\Http\Controllers\GradeScaleController;
+use App\Http\Controllers\HeroSlideController;
 use App\Http\Controllers\ImpersonateController;
+use App\Http\Controllers\LandingPageController;
+use App\Http\Controllers\LandingSettingController;
+use App\Http\Controllers\LandingStatController;
 use App\Http\Controllers\LecturerController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\NavigationItemController;
+use App\Http\Controllers\NewsArticleController;
+use App\Http\Controllers\NewsCategoryController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\OrganizationAppointmentController;
+use App\Http\Controllers\OrganizationChartController;
+use App\Http\Controllers\OrganizationPeriodController;
+use App\Http\Controllers\OrganizationPersonController;
+use App\Http\Controllers\OrganizationPositionController;
 use App\Http\Controllers\PaymentRecordController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\ProductsController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Public\LandingController;
+use App\Http\Controllers\Public\PublicFacilityController;
+use App\Http\Controllers\Public\PublicFacultyController;
+use App\Http\Controllers\Public\PublicGalleryController;
+use App\Http\Controllers\Public\PublicNewsController;
+use App\Http\Controllers\Public\PublicOrganizationChartController;
+use App\Http\Controllers\Public\PublicStudyProgramController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\RoomController;
@@ -56,9 +78,28 @@ Route::get('register', [AuthController::class, 'showRegister'])->name('register'
 Route::post('register', [AuthController::class, 'register'])->middleware('throttle:10,1');
 Route::post('logout', [AuthController::class, 'logout'])->name('logout');
 
+// Public landing page (no authentication required)
+Route::get('/', [LandingController::class, 'home'])->name('landing.home');
+Route::get('profil', [LandingController::class, 'page'])->defaults('key', 'profil')->name('landing.profile');
+Route::get('profil/sejarah', [LandingController::class, 'page'])->defaults('key', 'sejarah')->name('landing.history');
+Route::get('profil/visi-misi', [LandingController::class, 'page'])->defaults('key', 'visi-misi')->name('landing.vision-mission');
+Route::get('tentang-kami', [LandingController::class, 'page'])->defaults('key', 'tentang')->name('landing.about');
+Route::get('penelitian-dan-pengabdian', [LandingController::class, 'page'])->defaults('key', 'penelitian-pengabdian')->name('landing.research');
+Route::get('fakultas', [PublicFacultyController::class, 'index'])->name('landing.faculties.index');
+Route::get('fakultas/{slug}', [PublicFacultyController::class, 'show'])->name('landing.faculties.show');
+Route::get('program-studi', [PublicStudyProgramController::class, 'index'])->name('landing.study-programs.index');
+Route::get('program-studi/{slug}', [PublicStudyProgramController::class, 'show'])->name('landing.study-programs.show');
+Route::get('struktur-organisasi', [PublicOrganizationChartController::class, 'index'])->name('landing.organization-chart');
+Route::get('berita', [PublicNewsController::class, 'index'])->name('landing.news.index');
+Route::get('berita/{slug}', [PublicNewsController::class, 'show'])->name('landing.news.show');
+Route::get('galeri', [PublicGalleryController::class, 'index'])->name('landing.gallery.index');
+Route::get('fasilitas', [PublicFacilityController::class, 'index'])->name('landing.facilities.index');
+Route::get('kontak', [LandingController::class, 'contact'])->name('landing.contact');
+Route::get('sitemap.xml', [LandingController::class, 'sitemap'])->name('landing.sitemap');
+
 Route::middleware(['auth'])->group(function () {
     // Dashboard as home page
-    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // User CRUD routes
     Route::resource('user', UserController::class)->middleware('check.permission:user.index');
@@ -173,6 +214,48 @@ Route::middleware(['auth'])->group(function () {
     Route::get('reports/academic', [ReportController::class, 'academic'])->name('reports.academic.index')->middleware('check.permission:reports.academic.index');
     Route::get('reports/finance/export', [ReportController::class, 'financeExport'])->name('reports.finance.export')->middleware('check.permission:reports.finance.index');
     Route::get('reports/finance', [ReportController::class, 'finance'])->name('reports.finance.index')->middleware('check.permission:reports.finance.index');
+
+    // Landing Page Management (CMS)
+    Route::get('landing-settings', [LandingSettingController::class, 'index'])->name('landing-settings.index')->middleware('check.permission:landing-settings.index');
+    Route::put('landing-settings', [LandingSettingController::class, 'update'])->name('landing-settings.update')->middleware('check.permission:landing-settings.index');
+    Route::post('landing-pages/{landing_page}/publish', [LandingPageController::class, 'publish'])->name('landing-pages.publish')->middleware('check.permission:landing-pages.index');
+    Route::post('landing-pages/{landing_page}/unpublish', [LandingPageController::class, 'unpublish'])->name('landing-pages.unpublish')->middleware('check.permission:landing-pages.index');
+    Route::post('landing-pages/{landing_page}/archive', [LandingPageController::class, 'archive'])->name('landing-pages.archive')->middleware('check.permission:landing-pages.index');
+    Route::resource('landing-pages', LandingPageController::class)->except('show')->middleware('check.permission:landing-pages.index');
+    Route::post('landing-hero-slides/{landing_hero_slide}/publish', [HeroSlideController::class, 'publish'])->name('landing-hero-slides.publish')->middleware('check.permission:landing-hero-slides.index');
+    Route::post('landing-hero-slides/{landing_hero_slide}/unpublish', [HeroSlideController::class, 'unpublish'])->name('landing-hero-slides.unpublish')->middleware('check.permission:landing-hero-slides.index');
+    Route::post('landing-hero-slides/{landing_hero_slide}/archive', [HeroSlideController::class, 'archive'])->name('landing-hero-slides.archive')->middleware('check.permission:landing-hero-slides.index');
+    Route::resource('landing-hero-slides', HeroSlideController::class)->except('show')->middleware('check.permission:landing-hero-slides.index');
+    Route::post('landing-stats/{landing_stat}/publish', [LandingStatController::class, 'publish'])->name('landing-stats.publish')->middleware('check.permission:landing-stats.index');
+    Route::post('landing-stats/{landing_stat}/unpublish', [LandingStatController::class, 'unpublish'])->name('landing-stats.unpublish')->middleware('check.permission:landing-stats.index');
+    Route::post('landing-stats/{landing_stat}/archive', [LandingStatController::class, 'archive'])->name('landing-stats.archive')->middleware('check.permission:landing-stats.index');
+    Route::resource('landing-stats', LandingStatController::class)->except('show')->middleware('check.permission:landing-stats.index');
+    Route::resource('news-categories', NewsCategoryController::class)->except('show')->middleware('check.permission:news-categories.index');
+    Route::post('news-articles/{news_article}/publish', [NewsArticleController::class, 'publish'])->name('news-articles.publish')->middleware('check.permission:news-articles.index');
+    Route::post('news-articles/{news_article}/unpublish', [NewsArticleController::class, 'unpublish'])->name('news-articles.unpublish')->middleware('check.permission:news-articles.index');
+    Route::post('news-articles/{news_article}/archive', [NewsArticleController::class, 'archive'])->name('news-articles.archive')->middleware('check.permission:news-articles.index');
+    Route::resource('news-articles', NewsArticleController::class)->except('show')->middleware('check.permission:news-articles.index');
+    Route::resource('gallery-categories', GalleryCategoryController::class)->except('show')->middleware('check.permission:gallery-categories.index');
+    Route::post('gallery-items/{gallery_item}/publish', [GalleryItemController::class, 'publish'])->name('gallery-items.publish')->middleware('check.permission:gallery-items.index');
+    Route::post('gallery-items/{gallery_item}/unpublish', [GalleryItemController::class, 'unpublish'])->name('gallery-items.unpublish')->middleware('check.permission:gallery-items.index');
+    Route::post('gallery-items/{gallery_item}/archive', [GalleryItemController::class, 'archive'])->name('gallery-items.archive')->middleware('check.permission:gallery-items.index');
+    Route::resource('gallery-items', GalleryItemController::class)->except('show')->middleware('check.permission:gallery-items.index');
+    Route::post('campus-facilities/{campus_facility}/publish', [CampusFacilityController::class, 'publish'])->name('campus-facilities.publish')->middleware('check.permission:campus-facilities.index');
+    Route::post('campus-facilities/{campus_facility}/unpublish', [CampusFacilityController::class, 'unpublish'])->name('campus-facilities.unpublish')->middleware('check.permission:campus-facilities.index');
+    Route::post('campus-facilities/{campus_facility}/archive', [CampusFacilityController::class, 'archive'])->name('campus-facilities.archive')->middleware('check.permission:campus-facilities.index');
+    Route::resource('campus-facilities', CampusFacilityController::class)->except('show')->middleware('check.permission:campus-facilities.index');
+    Route::post('navigation-items/{navigation_item}/publish', [NavigationItemController::class, 'publish'])->name('navigation-items.publish')->middleware('check.permission:navigation-items.index');
+    Route::post('navigation-items/{navigation_item}/unpublish', [NavigationItemController::class, 'unpublish'])->name('navigation-items.unpublish')->middleware('check.permission:navigation-items.index');
+    Route::post('navigation-items/{navigation_item}/archive', [NavigationItemController::class, 'archive'])->name('navigation-items.archive')->middleware('check.permission:navigation-items.index');
+    Route::resource('navigation-items', NavigationItemController::class)->except('show')->middleware('check.permission:navigation-items.index');
+    Route::post('organization-chart/{organization_position}/move', [OrganizationChartController::class, 'move'])->name('organization-chart.move')->middleware('check.permission:organization-chart.index');
+    Route::get('organization-chart', [OrganizationChartController::class, 'index'])->name('organization-chart.index')->middleware('check.permission:organization-chart.index');
+    Route::post('organization-periods/{organization_period}/publish', [OrganizationPeriodController::class, 'publish'])->name('organization-periods.publish')->middleware('check.permission:organization-periods.index');
+    Route::post('organization-periods/{organization_period}/copy', [OrganizationPeriodController::class, 'copy'])->name('organization-periods.copy')->middleware('check.permission:organization-periods.index');
+    Route::resource('organization-periods', OrganizationPeriodController::class)->except('show')->middleware('check.permission:organization-periods.index');
+    Route::resource('organization-people', OrganizationPersonController::class)->except('show')->middleware('check.permission:organization-people.index');
+    Route::resource('organization-positions', OrganizationPositionController::class)->except('show')->middleware('check.permission:organization-positions.index');
+    Route::resource('organization-appointments', OrganizationAppointmentController::class)->except('show')->middleware('check.permission:organization-appointments.index');
 
     // Activity Log
     Route::get('activity-log', [ActivityLogController::class, 'index'])->name('activity-log.index')->middleware('check.permission:activity-log.index');

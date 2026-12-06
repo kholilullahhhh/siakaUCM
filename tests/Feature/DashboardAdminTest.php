@@ -243,3 +243,12 @@ test('mahasiswa still receives the user dashboard instead of the administrator d
         ->assertSee('Ringkasan SIAKA')
         ->assertDontSee('Dashboard Administrator');
 });
+
+test('admin sidebar brand shows SIAKA UCM', function () {
+    $user = dashboardUser('super-admin');
+
+    $this->actingAs($user)
+        ->get(route('dashboard'))
+        ->assertOk()
+        ->assertSee('SIAKA UCM');
+});

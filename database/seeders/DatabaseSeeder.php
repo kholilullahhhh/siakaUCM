@@ -23,6 +23,8 @@ class DatabaseSeeder extends Seeder
             AcademicPhase5Seeder::class,
             AcademicPhase6Seeder::class,
             AcademicPhase7Seeder::class,
+            LandingPageSeeder::class,
+            LandingContentSeeder::class,
         ]);
     }
 }

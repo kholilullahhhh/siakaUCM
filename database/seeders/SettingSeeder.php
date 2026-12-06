@@ -13,14 +13,14 @@ class SettingSeeder extends Seeder
             // General
             [
                 'key' => 'app_name',
-                'value' => 'Base Laravel',
+                'value' => 'Universitas Cokroaminoto Makassar:UCM',
                 'group' => 'general',
                 'type' => 'text',
                 'label' => 'Nama Aplikasi',
             ],
             [
                 'key' => 'app_description',
-                'value' => 'Base project builder untuk project Ooka Pratama.',
+                'value' => 'Sistem Informasi Akademik (SIAKA) Universitas Cokroaminoto Makassar:UCM.',
                 'group' => 'general',
                 'type' => 'textarea',
                 'label' => 'Deskripsi Aplikasi',
