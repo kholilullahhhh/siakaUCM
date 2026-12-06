@@ -10,6 +10,7 @@ final class AcademicScope
         public readonly ?int $studyProgramId = null,
         public readonly ?int $lecturerId = null,
         public readonly ?int $studentId = null,
+        public readonly ?string $roleSlug = null,
     ) {}
 
     public function hasAcademicScope(): bool

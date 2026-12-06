@@ -10,6 +10,8 @@ class Curriculum extends Model
 {
     use LogsActivity, SoftDeletes;
 
+    protected $table = 'curriculums';
+
     protected $fillable = [
         'study_program_id',
         'academic_year_id',

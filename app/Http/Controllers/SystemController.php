@@ -2,10 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Services\DatabaseBackupService;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Process;
-use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class SystemController extends Controller
 {
@@ -43,7 +41,7 @@ class SystemController extends Controller
             'total' => $this->formatBytes($total),
             'free' => $this->formatBytes($free),
             'used' => $this->formatBytes($used),
-            'percentage' => $percentage
+            'percentage' => $percentage,
         ];
     }
 
@@ -54,16 +52,17 @@ class SystemController extends Controller
     {
         try {
             DB::connection()->getPdo();
+
             return [
                 'status' => 'Connected',
                 'class' => 'success',
-                'database' => DB::connection()->getDatabaseName()
+                'database' => DB::connection()->getDatabaseName(),
             ];
         } catch (\Exception $e) {
             return [
                 'status' => 'Disconnected',
                 'class' => 'danger',
-                'error' => $e->getMessage()
+                'error' => $e->getMessage(),
             ];
         }
     }
@@ -80,7 +79,7 @@ class SystemController extends Controller
         try {
             $uptime = file_get_contents('/proc/uptime');
             $uptime = explode(' ', $uptime);
-            $uptime = (int)$uptime[0];
+            $uptime = (int) $uptime[0];
 
             $days = floor($uptime / 86400);
             $hours = floor(($uptime % 86400) / 3600);
@@ -103,49 +102,22 @@ class SystemController extends Controller
         $pow = min($pow, count($units) - 1);
         $bytes /= pow(1024, $pow);
 
-        return round($bytes, $precision) . ' ' . $units[$pow];
+        return round($bytes, $precision).' '.$units[$pow];
     }
 
     /**
      * Manual Database Backup (Export to SQL)
      */
-    public function backup()
+    public function backup(DatabaseBackupService $backupService)
     {
-        $dbConfig = config('database.connections.' . config('database.default'));
-        
-        if ($dbConfig['driver'] !== 'mysql' && $dbConfig['driver'] !== 'sqlite') {
-            return redirect()->back()->with('error', 'Fitur backup sementara hanya mendukung MySQL atau SQLite.');
+        try {
+            $path = $backupService->backup();
+        } catch (\Throwable $e) {
+            report($e);
+
+            return redirect()->back()->with('error', 'Backup gagal dibuat. Periksa log aplikasi.');
         }
 
-        $filename = 'backup-' . date('Y-m-d-His') . '.sql';
-
-        if ($dbConfig['driver'] === 'sqlite') {
-            // Check if file exists
-            if (file_exists($dbConfig['database'])) {
-                return response()->download($dbConfig['database'], $filename);
-            }
-            return redirect()->back()->with('error', 'Database SQLite tidak ditemukan.');
-        }
-
-        // MySQL Backup via mysqldump
-        return new StreamedResponse(function () use ($dbConfig) {
-            $command = sprintf(
-                'mysqldump --user=%s --password=%s --host=%s %s',
-                escapeshellarg($dbConfig['username']),
-                escapeshellarg($dbConfig['password']),
-                escapeshellarg($dbConfig['host']),
-                escapeshellarg($dbConfig['database'])
-            );
-
-            $handle = popen($command, 'r');
-            while (!feof($handle)) {
-                echo fread($handle, 1024);
-                flush();
-            }
-            pclose($handle);
-        }, 200, [
-            'Content-Type' => 'application/sql',
-            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
-        ]);
+        return response()->download($path, basename($path));
     }
 }

@@ -49,4 +49,21 @@ class Lecturer extends Model
             ->withPivot(['academic_year_id', 'is_active', 'assigned_by'])
             ->withTimestamps();
     }
+
+    public function teachingAssignments()
+    {
+        return $this->hasMany(TeachingAssignment::class);
+    }
+
+    public function taughtOfferings()
+    {
+        return $this->belongsToMany(ClassOffering::class, 'teaching_assignments')
+            ->withPivot(['role', 'is_active'])
+            ->withTimestamps();
+    }
+
+    public function studyPlanCards()
+    {
+        return $this->hasMany(StudyPlanCard::class, 'academic_advisor_id');
+    }
 }

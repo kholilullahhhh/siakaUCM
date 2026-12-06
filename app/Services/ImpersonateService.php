@@ -23,12 +23,13 @@ class ImpersonateService
     public function start(int $userId): bool
     {
         $admin = Auth::user();
-        
+
         // Use Repository instead of direct Model access
         $userToImpersonate = $this->userRepository->find($userId);
 
-        // Validasi: Pastikan Admin tidak meniru dirinya sendiri
-        if ($admin->id === $userToImpersonate->id) {
+        // Validasi: Pastikan Admin tidak meniru dirinya sendiri atau super-admin lain
+        if ($admin->id === $userToImpersonate->id
+            || $userToImpersonate->role?->slug === 'super-admin') {
             return false;
         }
 
@@ -46,12 +47,12 @@ class ImpersonateService
      */
     public function stop(): bool
     {
-        if (!$this->isImpersonating()) {
+        if (! $this->isImpersonating()) {
             return false;
         }
 
         $adminId = Session::get(self::SESSION_KEY);
-        
+
         // Use Repository instead of direct Model access
         $admin = $this->userRepository->find($adminId);
 
@@ -78,7 +79,7 @@ class ImpersonateService
      */
     public function getOriginalAdmin()
     {
-        if (!$this->isImpersonating()) {
+        if (! $this->isImpersonating()) {
             return null;
         }
 

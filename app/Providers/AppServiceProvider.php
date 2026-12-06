@@ -3,6 +3,51 @@
 namespace App\Providers;
 
 use App\Helpers\ViewConfigHelper;
+use App\Repositories\AcademicCalendarRepository;
+use App\Repositories\AcademicLevelRepository;
+use App\Repositories\AcademicYearRepository;
+use App\Repositories\AnnouncementRepository;
+use App\Repositories\AssessmentComponentRepository;
+use App\Repositories\AttendanceRepository;
+use App\Repositories\AttendanceSessionRepository;
+use App\Repositories\BillingTypeRepository;
+use App\Repositories\BuildingRepository;
+use App\Repositories\ClassOfferingRepository;
+use App\Repositories\ClassParticipantRepository;
+use App\Repositories\ClassTypeRepository;
+use App\Repositories\CourseGradeRepository;
+use App\Repositories\CoursePrerequisiteRepository;
+use App\Repositories\CourseRepository;
+use App\Repositories\CurriculumCourseRepository;
+use App\Repositories\CurriculumRepository;
+use App\Repositories\FacultyRepository;
+use App\Repositories\GradeScaleRepository;
+use App\Repositories\LecturerRepository;
+use App\Repositories\MenuRepository;
+use App\Repositories\PaymentRecordRepository;
+use App\Repositories\ProductsRepository;
+use App\Repositories\RoleRepository;
+use App\Repositories\RoomRepository;
+use App\Repositories\ScheduleRepository;
+use App\Repositories\SemesterRepository;
+use App\Repositories\SemesterResultRepository;
+use App\Repositories\StudentAcademicAdvisorRepository;
+use App\Repositories\StudentAcademicHistoryRepository;
+use App\Repositories\StudentAssessmentRepository;
+use App\Repositories\StudentBillRepository;
+use App\Repositories\StudentRegistrationRepository;
+use App\Repositories\StudentRepository;
+use App\Repositories\StudyPlanCardRepository;
+use App\Repositories\StudyPlanDetailRepository;
+use App\Repositories\StudyPlanHistoryRepository;
+use App\Repositories\StudyProgramRepository;
+use App\Repositories\TeachingAssignmentRepository;
+use App\Repositories\TranscriptSnapshotRepository;
+use App\Repositories\UserRepository;
+use App\Services\SettingService;
+use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -16,55 +61,167 @@ class AppServiceProvider extends ServiceProvider
         // Repository bindings (contract => concrete)
         $this->app->bind(
             \App\Contracts\Repositories\UserRepository::class,
-            \App\Repositories\UserRepository::class
+            UserRepository::class
         );
         $this->app->bind(
             \App\Contracts\Repositories\RoleRepository::class,
-            \App\Repositories\RoleRepository::class
+            RoleRepository::class
         );
         $this->app->bind(
             \App\Contracts\Repositories\MenuRepository::class,
-            \App\Repositories\MenuRepository::class
+            MenuRepository::class
         );
         $this->app->bind(
             \App\Contracts\Repositories\ProductsRepository::class,
-            \App\Repositories\ProductsRepository::class
+            ProductsRepository::class
         );
         $this->app->bind(
             \App\Contracts\Repositories\AcademicLevelRepository::class,
-            \App\Repositories\AcademicLevelRepository::class
+            AcademicLevelRepository::class
         );
         $this->app->bind(
             \App\Contracts\Repositories\FacultyRepository::class,
-            \App\Repositories\FacultyRepository::class
+            FacultyRepository::class
         );
         $this->app->bind(
             \App\Contracts\Repositories\StudyProgramRepository::class,
-            \App\Repositories\StudyProgramRepository::class
+            StudyProgramRepository::class
         );
         $this->app->bind(
             \App\Contracts\Repositories\AcademicYearRepository::class,
-            \App\Repositories\AcademicYearRepository::class
+            AcademicYearRepository::class
         );
         $this->app->bind(
             \App\Contracts\Repositories\SemesterRepository::class,
-            \App\Repositories\SemesterRepository::class
+            SemesterRepository::class
         );
         $this->app->bind(
             \App\Contracts\Repositories\AcademicCalendarRepository::class,
-            \App\Repositories\AcademicCalendarRepository::class
+            AcademicCalendarRepository::class
         );
         $this->app->bind(
             \App\Contracts\Repositories\BuildingRepository::class,
-            \App\Repositories\BuildingRepository::class
+            BuildingRepository::class
         );
         $this->app->bind(
             \App\Contracts\Repositories\RoomRepository::class,
-            \App\Repositories\RoomRepository::class
+            RoomRepository::class
         );
         $this->app->bind(
             \App\Contracts\Repositories\ClassTypeRepository::class,
-            \App\Repositories\ClassTypeRepository::class
+            ClassTypeRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\CurriculumRepository::class,
+            CurriculumRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\CourseRepository::class,
+            CourseRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\LecturerRepository::class,
+            LecturerRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\StudentRepository::class,
+            StudentRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\CurriculumCourseRepository::class,
+            CurriculumCourseRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\CoursePrerequisiteRepository::class,
+            CoursePrerequisiteRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\StudentAcademicHistoryRepository::class,
+            StudentAcademicHistoryRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\StudentAcademicAdvisorRepository::class,
+            StudentAcademicAdvisorRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\ClassOfferingRepository::class,
+            ClassOfferingRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\TeachingAssignmentRepository::class,
+            TeachingAssignmentRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\ScheduleRepository::class,
+            ScheduleRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\ClassParticipantRepository::class,
+            ClassParticipantRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\StudentRegistrationRepository::class,
+            StudentRegistrationRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\StudyPlanCardRepository::class,
+            StudyPlanCardRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\StudyPlanDetailRepository::class,
+            StudyPlanDetailRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\StudyPlanHistoryRepository::class,
+            StudyPlanHistoryRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\AttendanceSessionRepository::class,
+            AttendanceSessionRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\AttendanceRepository::class,
+            AttendanceRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\GradeScaleRepository::class,
+            GradeScaleRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\AssessmentComponentRepository::class,
+            AssessmentComponentRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\StudentAssessmentRepository::class,
+            StudentAssessmentRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\CourseGradeRepository::class,
+            CourseGradeRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\SemesterResultRepository::class,
+            SemesterResultRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\TranscriptSnapshotRepository::class,
+            TranscriptSnapshotRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\BillingTypeRepository::class,
+            BillingTypeRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\StudentBillRepository::class,
+            StudentBillRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\PaymentRecordRepository::class,
+            PaymentRecordRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\AnnouncementRepository::class,
+            AnnouncementRepository::class
         );
     }
 
@@ -74,18 +231,18 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // Define Gates for authorization
-        \Illuminate\Support\Facades\Gate::before(function ($user, $ability) {
+        Gate::before(function ($user, $ability) {
             if ($user->role && $user->role->slug === 'super-admin') {
                 return true;
             }
         });
 
-        \Illuminate\Support\Facades\Gate::define('access', function ($user, $slug, $action) {
+        Gate::define('access', function ($user, $slug, $action) {
             return $user->hasPermission($slug, $action);
         });
 
         // Use Bootstrap 5 for pagination
-        \Illuminate\Pagination\Paginator::useBootstrapFive();
+        Paginator::useBootstrapFive();
 
         // Create Helper alias for ViewConfigHelper
         if (! class_exists('Helper')) {
@@ -93,7 +250,7 @@ class AppServiceProvider extends ServiceProvider
         }
 
         // Blade directive for settings
-        \Illuminate\Support\Facades\Blade::directive('setting', function ($expression) {
+        Blade::directive('setting', function ($expression) {
             return "<?php echo get_setting($expression); ?>";
         });
 
@@ -122,7 +279,7 @@ class AppServiceProvider extends ServiceProvider
         });
 
         // Share template variables config from Database or defaults
-        $settingService = app(\App\Services\SettingService::class);
+        $settingService = app(SettingService::class);
 
         config([
             'variables' => [

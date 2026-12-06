@@ -18,4 +18,9 @@ class ClassType extends Model
     protected $casts = [
         'is_active' => 'boolean',
     ];
+
+    public function classOfferings()
+    {
+        return $this->hasMany(ClassOffering::class);
+    }
 }

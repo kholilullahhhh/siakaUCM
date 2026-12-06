@@ -8,6 +8,7 @@ use App\Services\AcademicScopeService;
 use App\Services\CourseService;
 use App\Services\CurriculumCourseService;
 use App\Services\CurriculumService;
+use Illuminate\Foundation\Http\FormRequest;
 
 class CurriculumCourseController extends AcademicMasterController
 {
@@ -20,6 +21,14 @@ class CurriculumCourseController extends AcademicMasterController
         protected AcademicScopeService $scopeService
     ) {
         parent::__construct($curriculumCourseService);
+    }
+
+    protected function validatedData(FormRequest $request): array
+    {
+        $data = parent::validatedData($request);
+        $data['is_required'] = $request->boolean('is_required');
+
+        return $data;
     }
 
     protected function indexData()

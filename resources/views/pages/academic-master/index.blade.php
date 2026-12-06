@@ -28,6 +28,19 @@
          </div>
       @endif
 
+      @if (session('import_errors'))
+         <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            <i class="ri-error-warning-line me-2"></i>
+            <strong>Sebagian baris tidak diimpor:</strong>
+            <ul class="mb-0 mt-2">
+               @foreach (session('import_errors') as $importError)
+                  <li>{{ $importError }}</li>
+               @endforeach
+            </ul>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+         </div>
+      @endif
+
       <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
          <div>
             <h4 class="mb-1">{{ $title }}</h4>
@@ -41,9 +54,26 @@
                   <li class="breadcrumb-item active" aria-current="page">{{ $title }}</li>
                </ol>
             </nav>
-            <a href="{{ route($route . '.create') }}" class="btn btn-primary">
-               <i class="ri-add-line me-1"></i> Tambah
-            </a>
+            @if (\Illuminate\Support\Facades\Route::has($route . '.export.excel'))
+               <a href="{{ route($route . '.export.excel', request()->query()) }}" class="btn btn-success">
+                  <i class="ri-file-excel-2-line me-1"></i> Export
+               </a>
+            @endif
+            @if (\Illuminate\Support\Facades\Route::has($route . '.import.excel'))
+               <form action="{{ route($route . '.import.excel') }}" method="POST" enctype="multipart/form-data"
+                  class="d-flex gap-2">
+                  @csrf
+                  <input type="file" name="file" class="form-control" accept=".xlsx,.xls,.csv" required>
+                  <button type="submit" class="btn btn-outline-primary text-nowrap">
+                     <i class="ri-upload-2-line me-1"></i> Import
+                  </button>
+               </form>
+            @endif
+            @if (\Illuminate\Support\Facades\Route::has($route . '.create'))
+               <a href="{{ route($route . '.create') }}" class="btn btn-primary">
+                  <i class="ri-add-line me-1"></i> Tambah
+               </a>
+            @endif
          </div>
       </div>
 
@@ -141,17 +171,17 @@
                         @endforeach
                         <td class="text-center">
                            <div class="d-flex justify-content-center gap-1">
-                              <a href="{{ route($route . '.edit', $item) }}"
+                              @if (\Illuminate\Support\Facades\Route::has($route . '.edit'))<a href="{{ route($route . '.edit', $item) }}"
                                  class="btn btn-sm btn-icon btn-text-primary" data-bs-toggle="tooltip" title="Edit">
-                                 <i class="ri-pencil-line ri-20px"></i>
+                                 <i class="ri-pencil-line ri-20px"></i>@endif
                               </a>
-                              <form action="{{ route($route . '.destroy', $item) }}" method="POST" class="d-inline"
+                              @if (\Illuminate\Support\Facades\Route::has($route . '.destroy'))<form action="{{ route($route . '.destroy', $item) }}" method="POST" class="d-inline"
                                  onsubmit="return confirm('Yakin ingin menghapus data ini?')">
                                  @csrf
                                  @method('DELETE')
                                  <button type="submit" class="btn btn-sm btn-icon btn-text-danger"
                                     data-bs-toggle="tooltip" title="Hapus">
-                                    <i class="ri-delete-bin-line ri-20px"></i>
+                                    <i class="ri-delete-bin-line ri-20px"></i>@endif
                                  </button>
                               </form>
                            </div>
@@ -163,9 +193,11 @@
                            <div class="text-muted">
                               <i class="ri-file-search-line ri-3x mb-2 d-block"></i>
                               <p class="mb-2">Belum ada data {{ strtolower($title) }}.</p>
-                              <a href="{{ route($route . '.create') }}" class="btn btn-sm btn-primary">
-                                 <i class="ri-add-line me-1"></i> Tambah data pertama
-                              </a>
+                              @if (\Illuminate\Support\Facades\Route::has($route . '.create'))
+                                 <a href="{{ route($route . '.create') }}" class="btn btn-sm btn-primary">
+                                    <i class="ri-add-line me-1"></i> Tambah data pertama
+                                 </a>
+                              @endif
                            </div>
                         </td>
                      </tr>

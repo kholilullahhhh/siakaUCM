@@ -61,4 +61,9 @@ class StudyProgram extends Model
     {
         return $this->hasMany(Student::class);
     }
+
+    public function classOfferings()
+    {
+        return $this->hasMany(ClassOffering::class);
+    }
 }

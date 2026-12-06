@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\StudentsExport;
 use App\Http\Controllers\Concerns\EnforcesAcademicScope;
 use App\Http\Requests\StudentRequest;
+use App\Imports\StudentsImport;
 use App\Models\Media;
 use App\Models\Student;
 use App\Services\AcademicScopeService;
@@ -12,6 +14,9 @@ use App\Services\FileUploadService;
 use App\Services\StudentService;
 use App\Services\StudyProgramService;
 use App\Services\UserService;
+use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
+use Throwable;
 
 class StudentController extends AcademicMasterController
 {
@@ -176,6 +181,44 @@ class StudentController extends AcademicMasterController
         $this->deletePhoto($student->photo);
 
         return parent::destroy($id);
+    }
+
+    public function exportExcel()
+    {
+        return Excel::download(
+            new StudentsExport($this->indexData()),
+            'daftar-mahasiswa-'.date('Y-m-d').'.xlsx'
+        );
+    }
+
+    public function importExcel(Request $request)
+    {
+        $request->validate([
+            'file' => 'required|file|mimes:xlsx,xls,csv',
+        ]);
+
+        try {
+            $import = new StudentsImport(
+                $this->studentService,
+                $this->scopeService->for(auth()->user())
+            );
+
+            Excel::import($import, $request->file('file'));
+
+            $message = "{$import->imported} data mahasiswa berhasil diimpor.";
+
+            if ($import->errors) {
+                return back()
+                    ->with('success', $message)
+                    ->with('import_errors', $import->errors);
+            }
+
+            return back()->with('success', $message);
+        } catch (Throwable $e) {
+            report($e);
+
+            return back()->with('error', 'Terjadi kesalahan saat mengimpor data. Silakan periksa format file dan coba lagi.');
+        }
     }
 
     protected function activeFilters(): array

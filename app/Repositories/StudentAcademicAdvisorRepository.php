@@ -37,6 +37,10 @@ class StudentAcademicAdvisorRepository extends BaseRepository implements Student
             return $query->where('student_id', $scope->studentId)->get();
         }
 
+        if ($scope->lecturerId !== null) {
+            return $query->where('lecturer_id', $scope->lecturerId)->get();
+        }
+
         if ($scope->studyProgramId !== null) {
             return $query
                 ->whereHas('student', fn ($student) => $student->where('study_program_id', $scope->studyProgramId))
@@ -47,10 +51,6 @@ class StudentAcademicAdvisorRepository extends BaseRepository implements Student
             return $query
                 ->whereHas('student.studyProgram', fn ($program) => $program->where('faculty_id', $scope->facultyId))
                 ->get();
-        }
-
-        if ($scope->lecturerId !== null) {
-            return $query->where('lecturer_id', $scope->lecturerId)->get();
         }
 
         return collect();

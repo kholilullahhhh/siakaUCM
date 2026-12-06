@@ -18,6 +18,11 @@ class DatabaseSeeder extends Seeder
             ExtraMenuSeeder::class,
             SiaKaRoleSeeder::class,
             AcademicMasterSeeder::class,
+            AcademicPhase3Seeder::class,
+            AcademicPhase4Seeder::class,
+            AcademicPhase5Seeder::class,
+            AcademicPhase6Seeder::class,
+            AcademicPhase7Seeder::class,
         ]);
     }
 }

@@ -37,6 +37,12 @@ class StudentAcademicHistoryRepository extends BaseRepository implements Student
             return $query->where('student_id', $scope->studentId)->get();
         }
 
+        if ($scope->lecturerId !== null) {
+            return $query
+                ->whereHas('student.advisors', fn ($advisor) => $advisor->where('lecturers.id', $scope->lecturerId))
+                ->get();
+        }
+
         if ($scope->studyProgramId !== null) {
             return $query->where('study_program_id', $scope->studyProgramId)->get();
         }
@@ -44,12 +50,6 @@ class StudentAcademicHistoryRepository extends BaseRepository implements Student
         if ($scope->facultyId !== null) {
             return $query
                 ->whereHas('studyProgram', fn ($program) => $program->where('faculty_id', $scope->facultyId))
-                ->get();
-        }
-
-        if ($scope->lecturerId !== null) {
-            return $query
-                ->whereHas('student.advisors', fn ($advisor) => $advisor->where('lecturers.id', $scope->lecturerId))
                 ->get();
         }
 

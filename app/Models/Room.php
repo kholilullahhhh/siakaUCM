@@ -28,4 +28,14 @@ class Room extends Model
     {
         return $this->belongsTo(Building::class);
     }
+
+    public function classOfferings()
+    {
+        return $this->hasMany(ClassOffering::class);
+    }
+
+    public function schedules()
+    {
+        return $this->hasMany(Schedule::class);
+    }
 }

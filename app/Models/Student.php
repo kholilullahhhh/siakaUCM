@@ -81,4 +81,49 @@ class Student extends Model
             ->withPivot(['academic_year_id', 'is_active', 'assigned_by'])
             ->withTimestamps();
     }
+
+    public function registrations()
+    {
+        return $this->hasMany(StudentRegistration::class);
+    }
+
+    public function studyPlanCards()
+    {
+        return $this->hasMany(StudyPlanCard::class);
+    }
+
+    public function classParticipants()
+    {
+        return $this->hasMany(ClassParticipant::class);
+    }
+
+    public function attendances()
+    {
+        return $this->hasMany(Attendance::class);
+    }
+
+    public function studentAssessments()
+    {
+        return $this->hasMany(StudentAssessment::class);
+    }
+
+    public function courseGrades()
+    {
+        return $this->hasMany(CourseGrade::class);
+    }
+
+    public function semesterResults()
+    {
+        return $this->hasMany(SemesterResult::class);
+    }
+
+    public function transcriptSnapshots()
+    {
+        return $this->hasMany(TranscriptSnapshot::class);
+    }
+
+    public function bills()
+    {
+        return $this->hasMany(StudentBill::class);
+    }
 }

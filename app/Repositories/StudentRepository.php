@@ -30,12 +30,12 @@ class StudentRepository extends BaseRepository implements StudentRepositoryContr
         if (! $scope->all) {
             if ($scope->studentId !== null) {
                 $query->whereKey($scope->studentId);
+            } elseif ($scope->lecturerId !== null) {
+                $query->whereHas('advisors', fn ($advisor) => $advisor->where('lecturers.id', $scope->lecturerId));
             } elseif ($scope->studyProgramId !== null) {
                 $query->where('study_program_id', $scope->studyProgramId);
             } elseif ($scope->facultyId !== null) {
                 $query->whereHas('studyProgram', fn ($program) => $program->where('faculty_id', $scope->facultyId));
-            } elseif ($scope->lecturerId !== null) {
-                $query->whereHas('advisors', fn ($advisor) => $advisor->where('lecturers.id', $scope->lecturerId));
             } else {
                 return collect();
             }

@@ -100,11 +100,11 @@
                            <td>{{ $user->created_at->format('d M Y') }}</td>
                            <td>
                               <div class="d-flex align-items-center gap-2">
-                                 @if (auth()->id() !== $user->id && auth()->user()->role?->slug === 'super-admin')
-                                    <a href="{{ route('impersonate.start', $user->id) }}"
+                                 @if (auth()->id() !== $user->id && auth()->user()->role?->slug === 'super-admin' && $user->role?->slug !== 'super-admin')
+                                    <form action="{{ route('impersonate.start', $user->id) }}" method="POST" onsubmit="return confirm('Login sebagai pengguna ini untuk bantuan?')">@csrf<button type="submit"
                                        class="btn btn-sm btn-outline-primary" title="Login Sebagai">
                                        <i class="ri-user-shared-2-line me-1"></i> Login Sebagai
-                                    </a>
+                                    </button></form>
                                  @endif
 
                                  <div class="dropdown">

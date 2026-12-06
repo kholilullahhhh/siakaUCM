@@ -53,4 +53,34 @@ class Semester extends Model
     {
         return $this->hasMany(StudentAcademicHistory::class);
     }
+
+    public function classOfferings()
+    {
+        return $this->hasMany(ClassOffering::class);
+    }
+
+    public function studentRegistrations()
+    {
+        return $this->hasMany(StudentRegistration::class);
+    }
+
+    public function studyPlanCards()
+    {
+        return $this->hasMany(StudyPlanCard::class);
+    }
+
+    public function semesterResults()
+    {
+        return $this->hasMany(SemesterResult::class);
+    }
+
+    public function courseGrades()
+    {
+        return $this->hasMany(CourseGrade::class);
+    }
+
+    public function studentBills()
+    {
+        return $this->hasMany(StudentBill::class);
+    }
 }

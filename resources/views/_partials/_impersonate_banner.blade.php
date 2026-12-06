@@ -10,8 +10,11 @@
          <strong>Mode Penyamaran:</strong> Anda sedang login sebagai <strong>{{ auth()->user()->name }}</strong>
          (Admin Asli: {{ $impersonateService->getOriginalAdmin()->name }})
       </div>
-      <a href="{{ route('impersonate.stop') }}" class="btn btn-sm btn-light text-danger fw-bold">
-         <i class="ri-logout-box-r-line me-1"></i> Kembali ke Admin
-      </a>
+      <form action="{{ route('impersonate.stop') }}" method="POST">
+         @csrf
+         <button type="submit" class="btn btn-sm btn-light text-danger fw-bold">
+            <i class="ri-logout-box-r-line me-1"></i> Kembali ke Admin
+         </button>
+      </form>
    </div>
 @endif

@@ -71,4 +71,14 @@ class Course extends Model
             'course_id'
         )->withPivot('minimum_grade')->withTimestamps();
     }
+
+    public function classOfferings()
+    {
+        return $this->hasMany(ClassOffering::class);
+    }
+
+    public function studyPlanDetails()
+    {
+        return $this->hasMany(StudyPlanDetail::class);
+    }
 }

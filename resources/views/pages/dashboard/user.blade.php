@@ -17,6 +17,7 @@
 
 @section('content')
    <div class="row g-6">
+      @include('pages.dashboard._siaka-summary')
       <!-- Welcome Banner -->
       <div class="col-12">
          <div class="card welcome-bg border-0">
