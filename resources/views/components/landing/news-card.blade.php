@@ -15,7 +15,7 @@
       <div class="pl-news-featured-body">
          <div class="d-flex flex-wrap align-items-center gap-2">
             @if ($article->category?->name)
-               <span class="pl-chip">{{ $article->category->name }}</span>
+               <x-ui.badge variant="accent">{{ $article->category->name }}</x-ui.badge>
             @endif
             <span class="pl-meta">
                <i class="ri-calendar-line me-1" aria-hidden="true"></i>{{ $article->published_at?->format('d M Y') }}
@@ -42,7 +42,7 @@
       <div class="pl-card-body">
          <div class="d-flex flex-wrap align-items-center gap-2">
             @if ($article->category?->name)
-               <span class="pl-chip">{{ $article->category->name }}</span>
+               <x-ui.badge variant="accent">{{ $article->category->name }}</x-ui.badge>
             @endif
             <span class="pl-meta">{{ $article->published_at?->format('d M Y') }}</span>
          </div>

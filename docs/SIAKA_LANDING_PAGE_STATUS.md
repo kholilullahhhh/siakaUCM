@@ -51,7 +51,7 @@ php artisan test tests/Feature/LandingPageTest.php
   11 passed (52 assertions)
 
 php artisan test
-  113 passed (613 assertions)
+  118 passed (637 assertions)
 
 npm run build
   built successfully

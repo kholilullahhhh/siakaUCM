@@ -9,6 +9,7 @@ use App\Models\NewsCategory;
 use App\Models\OrganizationPeriod;
 use App\Models\OrganizationPosition;
 use App\Models\Setting;
+use App\Services\LandingCacheService;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
@@ -37,6 +38,7 @@ class LandingContentSeeder extends Seeder
         $this->downgradePlaceholderPages();
         $this->createDraftPages();
         $this->cleanHeroSlides();
+        $this->ensureHeroSlides();
         $this->downgradePlaceholderNews();
         $this->downgradePlaceholderOrganization();
         $this->ensureNewsCategories();
@@ -83,7 +85,7 @@ class LandingContentSeeder extends Seeder
     {
         $drafts = $this->draftContents();
 
-        foreach (['tentang', 'sambutan', 'penelitian-pengabdian'] as $key) {
+        foreach (['tentang', 'sambutan', 'penelitian-pengabdian', 'keunggulan', 'kehidupan-kampus', 'faq'] as $key) {
             LandingPage::firstOrCreate(
                 ['page_key' => $key],
                 [
@@ -115,6 +117,56 @@ class LandingContentSeeder extends Seeder
                 $slide->save();
             }
         });
+    }
+
+    protected function ensureHeroSlides(): void
+    {
+        // Generic, user-requested hero slides. Copy makes no unverified
+        // institutional claims; photos are licensed CC0 illustrations
+        // (see IMAGE_CREDITS.md) used only until CMS photos are uploaded.
+        $slides = [
+            [
+                'title' => 'Fakultas & Program Studi',
+                'subtitle' => 'Pilihan pendidikan tinggi di Makassar',
+                'description' => 'Jelajahi fakultas dan program studi Universitas Cokroaminoto Makassar:UCM, lalu hubungi kampus untuk informasi lebih lanjut.',
+                'button_label' => 'Jelajahi Program Studi',
+                'button_url' => '/fakultas',
+                'sort_order' => 2,
+            ],
+            [
+                'title' => 'Ruang Belajar & Perpustakaan',
+                'subtitle' => 'Suasana belajar sivitas akademika',
+                'description' => 'Dokumentasi suasana belajar dan literasi mahasiswa dapat dilihat melalui galeri dan berita pada portal ini.',
+                'button_label' => 'Lihat Galeri',
+                'button_url' => '/galeri',
+                'sort_order' => 3,
+            ],
+            [
+                'title' => 'Penelitian & Pengabdian kepada Masyarakat',
+                'subtitle' => 'Tri Dharma perguruan tinggi',
+                'description' => 'Kegiatan penelitian dan pengabdian yang terdokumentasi akan ditampilkan melalui berita resmi kampus.',
+                'button_label' => 'Berita Kampus',
+                'button_url' => '/berita',
+                'sort_order' => 4,
+            ],
+        ];
+
+        $created = 0;
+
+        foreach ($slides as $slide) {
+            $model = HeroSlide::firstOrCreate(
+                ['title' => $slide['title']],
+                $slide + ['status' => 'published', 'is_visible' => true]
+            );
+
+            if ($model->wasRecentlyCreated) {
+                $created++;
+            }
+        }
+
+        if ($created > 0) {
+            app(LandingCacheService::class)->bump();
+        }
     }
 
     protected function downgradePlaceholderNews(): void
@@ -192,6 +244,9 @@ class LandingContentSeeder extends Seeder
             'tentang' => 'Tentang Kami',
             'sambutan' => 'Sambutan Pimpinan',
             'penelitian-pengabdian' => 'Penelitian dan Pengabdian kepada Masyarakat',
+            'keunggulan' => 'Keunggulan Kampus',
+            'kehidupan-kampus' => 'Kehidupan Kampus',
+            'faq' => 'Pertanyaan yang Sering Diajukan',
         ];
     }
 
@@ -204,6 +259,9 @@ class LandingContentSeeder extends Seeder
             'tentang' => 'Mengenal Universitas Cokroaminoto Makassar:UCM',
             'sambutan' => null,
             'penelitian-pengabdian' => 'Peran universitas dalam pengembangan ilmu pengetahuan dan pemberdayaan masyarakat',
+            'keunggulan' => 'Mengapa belajar di Universitas Cokroaminoto Makassar:UCM',
+            'kehidupan-kampus' => 'Kegiatan akademik dan kemahasiswaan di lingkungan kampus',
+            'faq' => 'Jawaban atas pertanyaan yang paling sering disampaikan kepada kampus',
         ];
     }
 
@@ -251,6 +309,28 @@ HTML,
 <p>Penelitian dan pengabdian kepada masyarakat merupakan bagian dari Tri Dharma perguruan tinggi yang dijalankan universitas bersama dengan penyelenggaraan pendidikan.</p>
 <p>Melalui kegiatan penelitian, dosen dan mahasiswa mengembangkan ilmu pengetahuan dan teknologi; melalui pengabdian kepada masyarakat, hasil keilmuan tersebut diarahkan untuk memberi manfaat nyata bagi masyarakat. Program-program pada bidang ini beserta publikasi dan dokumentasi kegiatannya akan ditampilkan pada halaman ini berdasarkan dokumentasi resmi kampus.</p>
 <p>Berita terkini mengenai kegiatan penelitian dan pengabdian dapat pula diikuti melalui kategori Penelitian dan Pengabdian kepada Masyarakat pada halaman berita.</p>
+HTML,
+            'keunggulan' => <<<'HTML'
+<p><strong>Lingkungan Akademik yang Kondusif</strong> — Kegiatan belajar mengajar didukung oleh dosen dan sivitas akademika dalam suasana kampus yang mendorong pengembangan ilmu pengetahuan dan karakter mahasiswa.</p>
+<p><strong>Pendidikan, Penelitian, dan Pengabdian</strong> — Universitas menjalankan Tri Dharma perguruan tinggi secara terpadu agar ilmu yang dipelajari memberi manfaat nyata bagi masyarakat.</p>
+<p><strong>Nilai Keislaman dalam Kehidupan Kampus</strong> — Kegiatan kampus diarahkan untuk menumbuhkan integritas, etos belajar, dan kepedulian sosial sivitas akademika.</p>
+<p><strong>Layanan Informasi Terpadu melalui SIAKA</strong> — Informasi akademik dan profil kampus dapat diakses melalui portal ini, didukung sistem informasi akademik yang dikelola kampus.</p>
+HTML,
+            'kehidupan-kampus' => <<<'HTML'
+<p>Kehidupan kampus Universitas Cokroaminoto Makassar:UCM diwarnai kegiatan perkuliahan, diskusi keilmuan, serta aktivitas kemahasiswaan yang menjadi bagian dari proses pembelajaran.</p>
+<p>Dokumentasi kegiatan kampus yang telah terverifikasi akan ditampilkan pada galeri dan halaman berita. Kegiatan yang belum terdokumentasi tidak ditampilkan sebagai representasi kehidupan kampus.</p>
+HTML,
+            'faq' => <<<'HTML'
+<h3>Bagaimana cara memperoleh informasi program studi?</h3>
+<p>Calon mahasiswa dapat melihat daftar fakultas dan program studi pada halaman Fakultas &amp; Program Studi di portal ini, lalu menghubungi kampus melalui halaman Kontak untuk informasi lebih lanjut.</p>
+<h3>Bagaimana cara menghubungi universitas?</h3>
+<p>Silakan gunakan informasi kontak resmi yang tersedia pada halaman Kontak, atau kunjungi kampus pada jam layanan yang tercantum di halaman tersebut.</p>
+<h3>Di mana saya dapat melihat struktur organisasi universitas?</h3>
+<p>Struktur organisasi beserta periode berlakunya ditampilkan pada halaman Struktur Organisasi setelah data pejabatnya terverifikasi dan dipublikasikan.</p>
+<h3>Bagaimana cara mengakses layanan SIAKA?</h3>
+<p>Pengguna dengan akun kampus dapat masuk melalui tombol Masuk SIAKA di portal ini. Akun mahasiswa, dosen, dan tenaga kependidikan diterbitkan dan dikelola oleh pihak kampus.</p>
+<h3>Kapan penerimaan mahasiswa baru dibuka?</h3>
+<p>Jadwal dan tata cara penerimaan mahasiswa baru akan diumumkan melalui kanal resmi universitas. Calon pendaftar dapat menghubungi kampus melalui halaman Kontak untuk memperoleh informasi terkini.</p>
 HTML,
         ];
     }

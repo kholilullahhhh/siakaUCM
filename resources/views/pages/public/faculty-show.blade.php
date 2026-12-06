@@ -27,9 +27,20 @@
 
          <x-landing.section-heading eyebrow="Akademik" title="Program Studi" />
          @if ($faculty->studyPrograms->isNotEmpty())
+            @php
+               $levels = $faculty->studyPrograms->pluck('academicLevel.name')->filter()->unique()->values();
+            @endphp
+            @if ($levels->count() > 1)
+               <div class="d-flex flex-wrap gap-2 mb-4" role="group" aria-label="Filter jenjang program studi" data-reveal>
+                  <button type="button" class="btn-pl btn-pl-outline btn-pl-sm pl-filter-btn" data-filter-btn data-group="faculty-programs" data-level="all" aria-pressed="true">Semua Jenjang</button>
+                  @foreach ($levels as $level)
+                     <button type="button" class="btn-pl btn-pl-outline btn-pl-sm pl-filter-btn" data-filter-btn data-group="faculty-programs" data-level="{{ $level }}" aria-pressed="false">{{ $level }}</button>
+                  @endforeach
+               </div>
+            @endif
             <div class="row g-4">
                @foreach ($faculty->studyPrograms as $program)
-                  <div class="col-md-6 col-xl-4">
+                  <div class="col-md-6 col-xl-4" data-filter-item="faculty-programs" data-level="{{ $program->academicLevel?->name }}">
                      <x-landing.program-card :program="$program" />
                   </div>
                @endforeach

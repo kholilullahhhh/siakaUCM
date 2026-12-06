@@ -59,8 +59,8 @@
       <!-- Public landing assets -->
       <link rel="preconnect" href="https://fonts.googleapis.com">
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-      <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap" rel="stylesheet">
-      @vite(['resources/assets/css/landing/public-landing.css'])
+      <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+      @vite(['resources/css/design-tokens.css', 'resources/assets/css/landing/public-landing.css'])
       <meta property="og:type" content="website">
       <meta property="og:site_name" content="{{ get_setting('landing.site_name', config('variables.templateName')) }}">
       <meta property="og:title" content="@yield('title') | {{ get_setting('landing.site_name', config('variables.templateName')) }}">
@@ -70,6 +70,18 @@
          <meta property="og:image" content="{{ asset('storage/'.get_setting('landing.og_image')) }}">
       @endif
       <meta name="twitter:card" content="summary_large_image">
+      @php
+         $ldAddress = get_setting('landing.contact_address', '');
+         $ld = ['@context' => 'https://schema.org', '@type' => 'CollegeOrUniversity', 'name' => get_setting('landing.site_name', 'Universitas Cokroaminoto Makassar:UCM'), 'url' => url('/')];
+         if ($ldAddress && ! str_contains(strtolower($ldAddress), 'belum terverifikasi')) {
+             $ld['address'] = ['@type' => 'PostalAddress', 'streetAddress' => $ldAddress, 'addressLocality' => 'Makassar', 'addressCountry' => 'ID'];
+         }
+         $ldSocials = array_values(array_filter([get_setting('landing.social_facebook', ''), get_setting('landing.social_instagram', ''), get_setting('landing.social_youtube', ''), get_setting('landing.social_x', ''), get_setting('landing.social_linkedin', '')]));
+         if ($ldSocials) {
+             $ld['sameAs'] = $ldSocials;
+         }
+      @endphp
+      <script type="application/ld+json">{!! json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
    @endif
 </head>
 

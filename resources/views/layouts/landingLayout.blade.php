@@ -9,13 +9,17 @@
 @extends('layouts/commonMaster')
 
 @section('layoutContent')
-   <div class="public-landing">
+   <div class="public-landing {{ request()->routeIs('landing.home') ? '' : 'pl-light-page' }}">
       <a class="pl-skip-link" href="#konten">Lewati ke konten utama</a>
-      @include('layouts/sections/navbar/landing-navbar')
+      <x-ui.navbar :navigation="$navigation ?? collect()" />
       <main id="konten" tabindex="-1">
          @yield('content')
       </main>
-      @include('layouts/sections/footer/landing-footer')
+      <x-ui.footer />
+      @php $waNumber = preg_replace('/[^0-9]/', '', (string) get_setting('landing.contact_whatsapp', '')); @endphp
+      @if ($waNumber)
+         <a class="pl-wa-float" href="https://wa.me/{{ $waNumber }}?text={{ rawurlencode('Halo, saya ingin bertanya tentang Universitas Cokroaminoto Makassar.') }}" target="_blank" rel="noopener" aria-label="Chat WhatsApp kampus"><i class="ri-whatsapp-line" aria-hidden="true"></i></a>
+      @endif
       @vite(['resources/assets/js/landing/public-landing.js'])
    </div>
 @endsection

@@ -8,10 +8,10 @@ document.documentElement.classList.add('pl-js');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 document.addEventListener('DOMContentLoaded', () => {
-   /* Header shadow after scroll */
+   /* Dynamic-island header: transparent over hero, floating pill after scroll */
    const header = document.querySelector('.pl-header');
    if (header) {
-      const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+      const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 40);
       onScroll();
       window.addEventListener('scroll', onScroll, { passive: true });
    }
@@ -125,5 +125,72 @@ document.addEventListener('DOMContentLoaded', () => {
       dialog.querySelector('[data-pl-prev]')?.addEventListener('click', () => open((current - 1 + triggers.length) % triggers.length, lastTrigger));
       dialog.querySelector('[data-pl-next]')?.addEventListener('click', () => open((current + 1) % triggers.length, lastTrigger));
       dialog.addEventListener('close', () => lastTrigger?.focus());
+   }
+
+   /* Program level filter (jenjang) */
+   document.querySelectorAll('[data-filter-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+         const group = btn.dataset.group;
+         document.querySelectorAll(`[data-filter-btn][data-group="${group}"]`).forEach((other) => {
+            other.setAttribute('aria-pressed', String(other === btn));
+         });
+         const level = btn.dataset.level;
+         document.querySelectorAll(`[data-filter-item="${group}"]`).forEach((item) => {
+            item.style.display = level === 'all' || item.dataset.level === level ? '' : 'none';
+         });
+      });
+   });
+
+   /* Contact form: hands off to the visitor's mail client (no backend needed) */
+   const contactForm = document.getElementById('contactForm');
+   if (contactForm) {
+      contactForm.addEventListener('submit', (event) => {
+         event.preventDefault();
+         const status = document.getElementById('contactStatus');
+         const submit = document.getElementById('contactSubmit');
+         const field = (id) => document.getElementById(id)?.value.trim() || '';
+         const email = contactForm.dataset.contactEmail;
+         if (!email) {
+            if (status) {
+               status.textContent = 'Informasi kontak sedang dikonfirmasi. Silakan kunjungi kampus secara langsung.';
+            }
+            return;
+         }
+         const subject = encodeURIComponent(field('cfSubject') || 'Pertanyaan untuk Universitas Cokroaminoto Makassar');
+         const body = encodeURIComponent(`${field('cfMessage')}\n\n— ${field('cfName')} (${field('cfEmail')})`);
+         if (submit) {
+            submit.disabled = true;
+            submit.setAttribute('aria-busy', 'true');
+         }
+         window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+         if (status) {
+            status.textContent = 'Membuka aplikasi surel Anda…';
+         }
+         setTimeout(() => {
+            if (submit) {
+               submit.disabled = false;
+               submit.removeAttribute('aria-busy');
+            }
+         }, 1500);
+      });
+   }
+
+   /* Active anchor highlighting for in-page navigation */
+   const anchoredSections = Array.from(document.querySelectorAll('main section[id]'));
+   const anchorLinks = Array.from(document.querySelectorAll('.pl-nav a[href*="#"]'));
+   if (anchoredSections.length && anchorLinks.length && 'IntersectionObserver' in window) {
+      const spy = new IntersectionObserver(
+         (entries) => {
+            entries.forEach((entry) => {
+               if (entry.isIntersecting) {
+                  anchorLinks.forEach((link) => {
+                     link.classList.toggle('active', link.getAttribute('href')?.endsWith('#' + entry.target.id));
+                  });
+               }
+            });
+         },
+         { rootMargin: '-40% 0px -55% 0px' }
+      );
+      anchoredSections.forEach((section) => spy.observe(section));
    }
 });

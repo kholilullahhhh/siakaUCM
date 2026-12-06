@@ -65,3 +65,22 @@ Tidak ditemukan konflik faktual karena tidak ada sumber primer yang berhasil dia
 1. Minta dokumen pada §5 langsung dari universitas (cara tercepat dan paling sahih).
 2. Admin membuka PDDikti (browser biasa) dan mencari “Cokroaminoto Makassar” untuk memperoleh NPSN, fakultas/prodi, dan akreditasi awal — hasilnya tetap perlu dicocokkan dengan dokumen universitas terkini karena PDDikti dapat tertinggal satu semester.
 3. Konfirmasi domain resmi dari kop dokumen universitas (domain email resmi biasanya sama dengan domain situs).
+
+## 8. Update baseline — master prompt UI/UX (6 Desember 2026)
+
+Pemilik proyek memberikan baseline riset berikut pada master prompt terbaru. Provenance dicatat apa adanya: **data dari pemilik proyek**, diperlakukan sebagai terverifikasi dari sisi pemilik untuk item yang ditandai “Terverifikasi”, dan upaya verifikasi ulang independen melalui websearch/Bing pada 6 Desember 2026 tetap tidak berhasil (websearch HTTP 402; Bing mengembalikan hasil generik) — verifikasi dokumen primer (SK/statuta) tetap dianjurkan sebelum publikasi luas.
+
+| Item | Informasi baseline | Status (menurut prompt) | Status penanganan di proyek |
+|---|---|---|---|
+| Nama | Universitas Cokroaminoto Makassar (UCM) | Terverifikasi | Dipakai (sudah live) |
+| Akreditasi institusi | Baik Sekali | Terverifikasi | Kandidat statistik manual Fase B |
+| Jumlah fakultas | 5 | Terverifikasi | Nama kelimanya belum diberikan — kartu belum dapat dibuat |
+| Jumlah program studi | 10 (9 S1 + 1 D3) | Terverifikasi | Nama prodi belum diberikan |
+| Visi & Misi | Disebut memiliki 4 butir misi | Terverifikasi | **Redaksi resminya belum diberikan** — belum dapat dipublikasikan |
+| Rektor | Dr. Lukman Daris, S.Pi., M.Si. (periode 2025–2029) | Terverifikasi | Kandidat data pimpinan/org Fase B (tanpa foto) |
+| Alamat | Jl. Perintis Kemerdekaan No.7, Tamalanrea, Makassar 90245 | Perlu konfirmasi | Belum dimasukkan; bila Fase B menyetujui, tampil dengan badge verifikasi |
+| Jumlah alumni | 3.159 (per Okt 2026) | Perlu konfirmasi | Belum dimasukkan |
+| Mahasiswa aktif, dosen, telepon/surel, media sosial, akreditasi per prodi, fasilitas, foto kampus | — | NEEDS_VERIFICATION | Tetap kosong/tersembunyi |
+
+Orientasi yang disebutkan prompt untuk subheadline hero: **Islam, kewirausahaan, keunggulan** (berdasarkan visi) — dicatat sebagai arahan narasi Fase B, bukan kutipan redaksi resmi.
+

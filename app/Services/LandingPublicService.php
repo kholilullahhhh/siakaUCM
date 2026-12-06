@@ -34,12 +34,18 @@ class LandingPublicService
     public function homeData(): array
     {
         return Cache::remember($this->cacheService->key('landing:home'), 300, function () {
+            $stats = $this->resolvedStats();
+
             return [
                 'slides' => $this->heroRepository->published(),
-                'stats' => $this->resolvedStats(),
+                'stats' => $stats,
+                'accreditation' => $stats->first(fn ($stat) => str_contains(strtolower($stat->label), 'akreditasi')),
                 'profile' => $this->pageRepository->publishedByKey('profil'),
                 'sambutan' => $this->pageRepository->publishedByKey('sambutan'),
                 'research' => $this->pageRepository->publishedByKey('penelitian-pengabdian'),
+                'advantages' => $this->pageRepository->publishedByKey('keunggulan'),
+                'campusLife' => $this->pageRepository->publishedByKey('kehidupan-kampus'),
+                'faq' => $this->pageRepository->publishedByKey('faq'),
                 'visionMission' => $this->pageRepository->publishedByKey('visi-misi'),
                 'faculties' => Faculty::query()
                     ->publicActive()
@@ -86,7 +92,33 @@ class LandingPublicService
 
     public function navigation(string $location): Collection
     {
-        return $this->navigationRepository->publishedTree($location);
+        $pageRoutes = [
+            'landing.profile' => 'profil',
+            'landing.history' => 'sejarah',
+            'landing.vision-mission' => 'visi-misi',
+            'landing.about' => 'tentang',
+            'landing.research' => 'penelitian-pengabdian',
+        ];
+
+        $filter = function (Collection $items) use (&$filter, $pageRoutes): Collection {
+            return $items
+                ->filter(function ($item) use ($pageRoutes) {
+                    if ($item->route_name && isset($pageRoutes[$item->route_name])) {
+                        return $this->pageRepository->publishedByKey($pageRoutes[$item->route_name]) !== null;
+                    }
+
+                    return true;
+                })
+                ->map(function ($item) use (&$filter) {
+                    $item->setRelation('children', $filter($item->children ?? collect()));
+
+                    return $item;
+                })
+                ->filter(fn ($item) => ! (! $item->route_name && ! $item->url && $item->children->isEmpty()))
+                ->values();
+        };
+
+        return $filter($this->navigationRepository->publishedTree($location));
     }
 
     protected function autoValue(?string $key): string

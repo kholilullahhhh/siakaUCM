@@ -79,6 +79,37 @@
                icon="ri-contacts-line" />
          @endif
 
+         @if ($unverified($phone) || $unverified($email))
+            <x-ui.alert variant="verification" class="mt-4">
+               <strong>Informasi kontak sedang dikonfirmasi.</strong>
+               Nomor telepon dan/atau surel resmi akan ditampilkan di halaman ini begitu tersedia.
+            </x-ui.alert>
+         @endif
+
+         <form id="contactForm" class="pl-filter-bar mt-4" data-contact-email="{{ $unverified($email) ? '' : $email }}" data-reveal>
+            <h2 class="h5 mb-3">Formulir Pertanyaan</h2>
+            <div class="row g-3">
+               <div class="col-md-6">
+                  <label class="form-label" for="cfName">Nama</label>
+                  <input class="form-control" id="cfName" name="name" type="text" autocomplete="name" required>
+               </div>
+               <div class="col-md-6">
+                  <label class="form-label" for="cfEmail">Surel</label>
+                  <input class="form-control" id="cfEmail" name="email" type="email" autocomplete="email" required>
+               </div>
+               <div class="col-12">
+                  <label class="form-label" for="cfSubject">Subjek</label>
+                  <input class="form-control" id="cfSubject" name="subject" type="text">
+               </div>
+               <div class="col-12">
+                  <label class="form-label" for="cfMessage">Pesan</label>
+                  <textarea class="form-control" id="cfMessage" name="message" rows="4" required></textarea>
+               </div>
+            </div>
+            <x-ui.button type="submit" id="contactSubmit" class="mt-3">Kirim via Surel <i class="ri-send-plane-line" aria-hidden="true"></i></x-ui.button>
+            <p id="contactStatus" class="small mt-2 mb-0" role="status" aria-live="polite"></p>
+         </form>
+
          @php
             $socials = array_filter([
                 'facebook' => get_setting('landing.social_facebook', ''),

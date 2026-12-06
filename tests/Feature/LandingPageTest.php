@@ -235,7 +235,7 @@ test('published organization chart is visible publicly with placeholder nodes', 
 test('landing page uses the scoped public design system and seo metadata', function () {
     $this->get(route('landing.home'))
         ->assertOk()
-        ->assertSee('class="public-landing"', false)
+        ->assertSee('class="public-landing ', false)
         ->assertSee('property="og:title"', false)
         ->assertSee('rel="canonical"', false)
         ->assertSee('Lewati ke konten utama')
@@ -250,7 +250,21 @@ test('content seeder downgrades placeholder content and creates verification dra
         ->and(LandingPage::where('page_key', 'tentang')->value('status'))->toBe('needs_verification')
         ->and(LandingPage::where('page_key', 'sambutan')->value('status'))->toBe('needs_verification')
         ->and(HeroSlide::value('subtitle'))->not->toContain('placeholder')
-        ->and(NewsArticle::value('status'))->toBe('needs_verification');
+        ->and(NewsArticle::value('status'))->toBe('needs_verification')
+        ->and(HeroSlide::count())->toBeGreaterThanOrEqual(4);
 
     $this->get(route('landing.profile'))->assertNotFound();
+
+    $this->get(route('landing.home'))
+        ->assertOk()
+        ->assertSee('Ruang Belajar')
+        ->assertDontSee('href="'.route('landing.profile').'"', false);
+});
+
+test('contact page renders the question form with verification notice', function () {
+    $this->get(route('landing.contact'))
+        ->assertOk()
+        ->assertSee('id="contactForm"', false)
+        ->assertSee('Formulir Pertanyaan')
+        ->assertSee('Informasi kontak sedang dikonfirmasi');
 });

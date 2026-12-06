@@ -7,9 +7,13 @@
    $phone = get_setting('landing.contact_phone', '');
    $email = get_setting('landing.contact_email', '');
    $website = get_setting('landing.contact_website', '');
+   $pageRepository = app(\App\Repositories\LandingPageRepository::class);
+   $profilPublished = $pageRepository->publishedByKey('profil') !== null;
+   $visionPublished = $pageRepository->publishedByKey('visi-misi') !== null;
 @endphp
 <footer class="pl-footer">
-   <div class="container">
+   <div class="pl-motif" aria-hidden="true"></div>
+   <div class="container pt-4">
       <div class="row g-4">
          <div class="col-lg-4 col-md-6">
             <span class="pl-eyebrow">{{ $siteName }}</span>
@@ -27,8 +31,12 @@
          <div class="col-lg-2 col-md-6">
             <h3>Navigasi</h3>
             <ul class="pl-footer-list">
-               <li><a href="{{ route('landing.profile') }}">Profil Universitas</a></li>
-               <li><a href="{{ route('landing.vision-mission') }}">Visi &amp; Misi</a></li>
+               @if ($profilPublished)
+                  <li><a href="{{ route('landing.profile') }}">Profil Universitas</a></li>
+               @endif
+               @if ($visionPublished)
+                  <li><a href="{{ route('landing.vision-mission') }}">Visi &amp; Misi</a></li>
+               @endif
                <li><a href="{{ route('landing.faculties.index') }}">Fakultas</a></li>
                <li><a href="{{ route('landing.study-programs.index') }}">Program Studi</a></li>
                <li><a href="{{ route('landing.organization-chart') }}">Struktur Organisasi</a></li>
@@ -39,9 +47,9 @@
          <div class="col-lg-3 col-md-6">
             <h3>SIAKA</h3>
             <p class="mb-3">Akses layanan akademik untuk dosen dan mahasiswa melalui portal Sistem Informasi Akademik.</p>
-            <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="btn-pl btn-pl-accent btn-pl-sm text-decoration-none">
+            <x-ui.button variant="accent" size="sm" :href="auth()->check() ? route('dashboard') : route('login')">
                <i class="ri-login-box-line" aria-hidden="true"></i> Masuk SIAKA
-            </a>
+            </x-ui.button>
          </div>
          <div class="col-lg-3 col-md-6">
             <h3>Kontak</h3>

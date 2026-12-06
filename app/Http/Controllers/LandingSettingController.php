@@ -28,6 +28,7 @@ class LandingSettingController extends Controller
             'landing.contact_email' => ['label' => 'Email', 'type' => 'email'],
             'landing.contact_website' => ['label' => 'Website', 'type' => 'url'],
             'landing.maps_url' => ['label' => 'URL Google Maps', 'type' => 'url'],
+            'landing.contact_whatsapp' => ['label' => 'WhatsApp (format internasional, contoh 62812…)', 'type' => 'text'],
         ],
         'social' => [
             'landing.social_facebook' => ['label' => 'Facebook', 'type' => 'url'],

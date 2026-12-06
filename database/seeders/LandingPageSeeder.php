@@ -125,6 +125,7 @@ class LandingPageSeeder extends Seeder
             'landing.contact_email' => 'Belum terverifikasi',
             'landing.contact_website' => null,
             'landing.maps_url' => null,
+            'landing.contact_whatsapp' => null,
             'landing.social_facebook' => null,
             'landing.social_instagram' => null,
             'landing.social_youtube' => null,

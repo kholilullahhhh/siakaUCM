@@ -1,0 +1,83 @@
+/*
+ * SIAKA landing design tokens (Fase A design system).
+ * Values are scoped to the public landing via .public-landing aliases in
+ * resources/assets/css/landing/public-landing.css; admin is not affected
+ * because no admin stylesheet references these color/font token names.
+ * Palette is interim (deep green + gold) until official UCM brand colors
+ * are verified. See docs/SIAKA_DESIGN_SYSTEM.md.
+ ******************************************************************************/
+
+:root {
+   /* === WARNA === */
+   --color-primary-900: #0d2b1f;
+   --color-primary-700: #1a4d35;
+   --color-primary-500: #2d6a4f;
+   --color-primary-100: #e8f0ec;
+   --color-accent-500: #b8860b;
+   --color-accent-100: #fbf3e0;
+
+   --color-surface: #fafaf8;
+   --color-surface-elevated: #ffffff;
+   --color-text-primary: #1a1a1a;
+   --color-text-secondary: #5c5c5c;
+   --color-text-inverse: #ffffff;
+   --color-border: #e0ddd7;
+   --color-success: #2d6a4f;
+   --color-warning: #b8860b;
+   --color-danger: #9b2226;
+
+   /* === TIPOGRAFI === */
+   --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+   --font-body: 'Inter', system-ui, sans-serif;
+   --text-hero: clamp(1.9rem, 3.6vw, 2.9rem);
+   --text-h1: clamp(2rem, 4vw, 3rem);
+   --text-h2: clamp(1.75rem, 3vw, 2.5rem);
+   --text-h3: clamp(1.25rem, 2vw, 1.5rem);
+   --text-body: 1rem;
+   --text-small: 0.875rem;
+   --leading-tight: 1.2;
+   --leading-normal: 1.6;
+   --leading-relaxed: 1.75;
+
+   /* === SPACING (skala 4px) === */
+   --space-1: 0.25rem;
+   --space-2: 0.5rem;
+   --space-3: 0.75rem;
+   --space-4: 1rem;
+   --space-6: 1.5rem;
+   --space-8: 2rem;
+   --space-12: 3rem;
+   --space-16: 4rem;
+   --space-section: clamp(4rem, 8vw, 7rem);
+
+   /* === RADIUS === */
+   --radius-sm: 6px;
+   --radius-card: 12px;
+   --radius-button: 8px;
+   --radius-full: 9999px;
+
+   /* === SHADOW === */
+   --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.06);
+   --shadow-elevated: 0 8px 40px rgba(0, 0, 0, 0.10);
+
+   /* === TRANSISI === */
+   --transition-fast: 150ms ease;
+   --transition-normal: 250ms ease;
+
+   /* === Z-INDEX === */
+   --z-navbar: 100;
+   --z-modal: 200;
+   --z-toast: 300;
+}
+
+/* Mode gelap mengikuti preferensi sistem (tanpa toggle manual). */
+@media (prefers-color-scheme: dark) {
+   :root {
+      --color-surface: #0e1e17;
+      --color-surface-elevated: #163026;
+      --color-primary-100: #1e3327;
+      --color-text-primary: #eaf2ed;
+      --color-text-secondary: #afc6b8;
+      --color-border: #2a4a3a;
+   }
+}

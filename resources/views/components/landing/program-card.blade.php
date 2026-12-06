@@ -15,10 +15,10 @@
    <div class="pl-card-body">
       <div class="d-flex flex-wrap gap-2 align-items-center">
          @if ($program->academicLevel?->name)
-            <span class="pl-chip">{{ $program->academicLevel->name }}</span>
+            <x-ui.badge variant="accent">{{ $program->academicLevel->name }}</x-ui.badge>
          @endif
          @if ($program->accreditation)
-            <span class="pl-chip">Akreditasi {{ $program->accreditation }}</span>
+            <x-ui.badge variant="success">Akreditasi {{ $program->accreditation }}</x-ui.badge>
          @endif
       </div>
       <h3 class="pl-card-title">

@@ -16,9 +16,32 @@
       $missionItems = $vmParagraphs->count() > 1 ? $vmParagraphs->slice(1)->values() : collect();
       $sambutan = $data['sambutan'] ?? null;
       $research = $data['research'] ?? null;
+      $advantagesPage = $data['advantages'] ?? null;
+      $advItems = [];
+      if ($advantagesPage) {
+          preg_match_all('/<strong>(.*?)<\/strong>\s*[—-]\s*(.*?)<\/p>/s', $advantagesPage->content, $advMatches, PREG_SET_ORDER);
+          foreach ($advMatches as $match) {
+              $advItems[] = ['title' => trim(strip_tags($match[1])), 'text' => trim(strip_tags($match[2]))];
+          }
+          if ($advItems === []) {
+              foreach (collect(preg_split('/<\/p>/i', $advantagesPage->content))->map(fn ($p) => trim(strip_tags($p)))->filter() as $paragraph) {
+                  $advItems[] = ['title' => '', 'text' => $paragraph];
+              }
+          }
+      }
+      $campusLife = $data['campusLife'] ?? null;
+      $faqPage = $data['faq'] ?? null;
+      $faqItems = [];
+      if ($faqPage) {
+          preg_match_all('/<h3[^>]*>(.*?)<\/h3>\s*<p>(.*?)<\/p>/s', $faqPage->content, $faqMatches, PREG_SET_ORDER);
+          foreach ($faqMatches as $match) {
+              $faqItems[] = ['question' => trim(strip_tags($match[1])), 'answer' => $match[2]];
+          }
+      }
    @endphp
 
-   <x-landing.hero-slider :slides="$slides" />
+   <x-ui.hero :slides="$slides" :accreditation="$data['accreditation'] ?? null" />
+   <div class="pl-motif" aria-hidden="true"></div>
 
    @if ($data['stats']->isNotEmpty())
       <section class="pl-stats" aria-label="Statistik universitas">
@@ -33,7 +56,7 @@
                      }
                   @endphp
                   <div class="col-md-3 col-6">
-                     <x-landing.stat-item :value="$stat->resolved_value" :label="$stat->label" :suffix="$stat->suffix ?? ''" :count="$count" />
+                     <x-ui.stat-item :value="$stat->resolved_value" :label="$stat->label" :suffix="$stat->suffix ?? ''" :count="$count" />
                   </div>
                @endforeach
             </div>
@@ -42,7 +65,7 @@
    @endif
 
    @if ($profile)
-      <section class="pl-section" aria-labelledby="profil-title">
+      <section class="pl-section" id="tentang" aria-labelledby="profil-title">
          <div class="container">
             <div class="row g-5 align-items-center">
                <div class="col-lg-6" data-reveal>
@@ -68,7 +91,7 @@
                @elseif (file_exists(public_path('assets/img/landing/profil-utama-perpustakaan.webp')))
                   <div class="col-lg-6" data-reveal>
                      <figure class="pl-overview-media mb-0">
-                        <img src="{{ asset('assets/img/landing/profil-utama-perpustakaan.webp') }}" alt="Ilustrasi suasana perpustakaan" loading="lazy">
+                        <x-ui.image path="assets/img/landing/profil-utama-perpustakaan.webp" alt="Ilustrasi suasana perpustakaan" />
                      </figure>
                      <p class="pl-caption">Ilustrasi suasana perpustakaan · Foto “Students reading library” (CC0) via Rawpixel</p>
                   </div>
@@ -173,6 +196,32 @@
       </section>
    @endif
 
+   @if (!empty($advItems))
+      <section class="pl-section" id="keunggulan" aria-labelledby="keunggulan-title">
+         <div class="container">
+            <x-ui.section-heading
+               eyebrow="Keunggulan Kampus"
+               :title="$advantagesPage->title"
+               :description="$advantagesPage->subtitle" />
+            <div class="row g-4">
+               @foreach ($advItems as $index => $item)
+                  <div class="col-md-6 col-xl-3">
+                     <div class="pl-card h-100" data-reveal>
+                        <div class="p-4">
+                           <i class="{{ ['ri-graduation-cap-line', 'ri-book-open-line', 'ri-flask-line', 'ri-community-line', 'ri-heart-line', 'ri-shield-check-line'][$index % 6] }} fs-2 text-primary d-block mb-2" aria-hidden="true"></i>
+                           @if ($item['title'])
+                              <h3 class="h5">{{ $item['title'] }}</h3>
+                           @endif
+                           <p class="pl-card-text mb-0">{{ $item['text'] }}</p>
+                        </div>
+                     </div>
+                  </div>
+               @endforeach
+            </div>
+         </div>
+      </section>
+   @endif
+
    @if ($data['latestNews']->isNotEmpty())
       <section class="pl-section" aria-labelledby="berita-title">
          <div class="container">
@@ -196,6 +245,35 @@
    @endif
 
    <x-landing.org-preview :period="$data['orgPeriod'] ?? null" :leaders="$data['orgLeaders'] ?? collect()" />
+
+   @if ($campusLife)
+      <section class="pl-section pl-section-alt" id="kehidupan" aria-labelledby="kehidupan-title">
+         <div class="container">
+            <div class="row g-5 align-items-center">
+               <div class="col-lg-6" data-reveal>
+                  <span class="pl-eyebrow">Kehidupan Kampus</span>
+                  <h2 id="kehidupan-title" class="pl-section-title">{{ $campusLife->title }}</h2>
+                  @if ($campusLife->subtitle)
+                     <p class="pl-lead">{{ $campusLife->subtitle }}</p>
+                  @endif
+                  <p class="text-muted">{{ \Illuminate\Support\Str::limit(strip_tags($campusLife->content), 420) }}</p>
+               </div>
+               <div class="col-lg-6" data-reveal>
+                  @if ($campusLife->image_path)
+                     <figure class="pl-overview-media mb-0">
+                        <x-ui.image :path="'storage/'.$campusLife->image_path" :alt="$campusLife->title" />
+                     </figure>
+                  @else
+                     <figure class="pl-overview-media mb-0">
+                        <x-ui.image path="assets/img/landing/kehidupan-buku-terbuka.webp" alt="Tumpukan buku terbuka dari berbagai bidang ilmu pengetahuan" />
+                     </figure>
+                     <p class="pl-caption">Ilustrasi literasi · Foto “Open Books” oleh Matt Bango (CC0) via StockSnap</p>
+                  @endif
+               </div>
+            </div>
+         </div>
+      </section>
+   @endif
 
    @if (($data['gallery'] ?? collect())->isNotEmpty())
       <section class="pl-section" aria-labelledby="galeri-title">
@@ -224,4 +302,66 @@
          </div>
       </section>
    @endif
+
+   <section class="pl-section" id="pendaftaran" aria-labelledby="pendaftaran-title">
+      <div class="container">
+         <x-ui.section-heading
+            eyebrow="Pendaftaran"
+            title="Alur Pendaftaran"
+            description="Langkah umum untuk memulai perkuliahan di Universitas Cokroaminoto Makassar:UCM. Jadwal dan persyaratan resmi diumumkan melalui kanal resmi kampus." />
+         @php
+            $steps = [
+                ['Kenali Program Studi', 'Telusuri fakultas dan program studi yang sesuai dengan minat Anda.'],
+                ['Hubungi Kampus', 'Sampaikan pertanyaan melalui halaman kontak atau kunjungi kampus.'],
+                ['Konsultasi & Persiapan Berkas', 'Siapkan dokumen yang dipersyaratkan sesuai ketentuan penerimaan.'],
+                ['Pendaftaran & Verifikasi', 'Lengkapi proses pendaftaran dan verifikasi berkas oleh kampus.'],
+                ['Daftar Ulang', 'Selesaikan daftar ulang dan bersiap memulai perkuliahan.'],
+            ];
+         @endphp
+         <ol class="pl-steps" data-reveal>
+            @foreach ($steps as [$stepTitle, $stepText])
+               <li class="pl-step">
+                  <h3>{{ $stepTitle }}</h3>
+                  <p>{{ $stepText }}</p>
+               </li>
+            @endforeach
+         </ol>
+         <div class="mt-4" data-reveal>
+            <x-ui.button :href="route('landing.contact')">Mulai Konsultasi <i class="ri-arrow-right-line" aria-hidden="true"></i></x-ui.button>
+         </div>
+      </div>
+   </section>
+
+   @if (!empty($faqItems))
+      <section class="pl-section pl-section-alt pt-0" id="faq" aria-labelledby="faq-title">
+         <div class="container" style="max-width: 880px;">
+            <x-ui.section-heading
+               eyebrow="Bantuan"
+               :title="$faqPage->title"
+               :description="$faqPage->subtitle" />
+            <div data-reveal>
+               @foreach ($faqItems as $faqItem)
+                  <details class="pl-faq-item">
+                     <summary>{{ $faqItem['question'] }}</summary>
+                     <div class="pl-faq-body">{!! $faqItem['answer'] !!}</div>
+                  </details>
+               @endforeach
+            </div>
+         </div>
+      </section>
+   @endif
+
+   <section class="pl-section pt-0" aria-labelledby="cta-penutup-title">
+      <div class="container">
+         <div class="pl-cta" data-reveal>
+            <span class="pl-eyebrow justify-content-center">Universitas Cokroaminoto Makassar:UCM</span>
+            <h2 id="cta-penutup-title" class="pl-section-title">Siap Bergabung dengan UCM?</h2>
+            <p class="mb-4">Kenali fakultas dan program studi kami, lalu hubungi kampus untuk informasi lebih lanjut mengenai perkuliahan dan pendaftaran.</p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+               <x-ui.button variant="accent" size="lg" :href="route('landing.contact')">Hubungi Kami</x-ui.button>
+               <x-ui.button variant="ghost" size="lg" :href="route('landing.faculties.index')">Jelajahi Fakultas</x-ui.button>
+            </div>
+         </div>
+      </div>
+   </section>
 @endsection
