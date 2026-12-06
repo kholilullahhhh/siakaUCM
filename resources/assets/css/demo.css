@@ -191,3 +191,187 @@
 .btn-text-danger:hover {
     background-color: rgba(var(--bs-danger-rgb), 0.08);
 }
+
+/*
+ * SIAKA compact layout
+ * Mengecilkan tipografi, grid, spacing, sidebar, tabel, dan form secara global.
+ ******************************************************************************/
+
+html {
+    font-size: 14px;
+}
+
+body {
+    line-height: 1.45;
+}
+
+h1 {
+    font-size: 1.55rem;
+}
+
+h2 {
+    font-size: 1.35rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+}
+
+h4 {
+    font-size: 1.08rem;
+}
+
+h5 {
+    font-size: 1rem;
+}
+
+h6 {
+    font-size: 0.92rem;
+}
+
+.container-p-y {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.row {
+    --bs-gutter-x: 0.8rem;
+    --bs-gutter-y: 0.8rem;
+}
+
+.mb-3 {
+    margin-bottom: 0.65rem !important;
+}
+
+.mb-4 {
+    margin-bottom: 0.9rem !important;
+}
+
+.mt-3 {
+    margin-top: 0.65rem !important;
+}
+
+.mt-4 {
+    margin-top: 0.9rem !important;
+}
+
+.light-style .menu .app-brand.demo,
+.dark-style .menu .app-brand.demo {
+    height: 54px;
+}
+
+.app-brand-text.demo {
+    font-size: 1.05rem;
+}
+
+.layout-menu .menu-link {
+    padding-top: 0.42rem;
+    padding-bottom: 0.42rem;
+    font-size: 0.92rem;
+}
+
+.layout-menu .menu-item .menu-icon {
+    font-size: 1.08rem;
+}
+
+.layout-navbar {
+    min-height: 54px;
+}
+
+.layout-navbar-fixed .layout-wrapper:not(.layout-without-menu) .layout-page {
+    padding-top: 54px !important;
+}
+
+.layout-navbar .navbar-nav .nav-link {
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+}
+
+.card {
+    border-radius: 0.45rem;
+}
+
+.card-body {
+    padding: 0.75rem 1rem;
+}
+
+.card-header {
+    padding: 0.55rem 1rem;
+}
+
+.table {
+    font-size: 0.92rem;
+}
+
+.table > :not(caption) > * > * {
+    padding: 0.38rem 0.6rem;
+}
+
+.form-label {
+    margin-bottom: 0.28rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.form-control,
+.form-select {
+    min-height: 2.15rem;
+    padding: 0.32rem 0.6rem;
+    font-size: 0.92rem;
+}
+
+textarea.form-control {
+    min-height: auto;
+}
+
+.btn {
+    padding: 0.34rem 0.75rem;
+    font-size: 0.92rem;
+    line-height: 1.35;
+}
+
+.btn-sm {
+    padding: 0.2rem 0.55rem;
+    font-size: 0.85rem;
+}
+
+.alert {
+    padding: 0.55rem 0.8rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.92rem;
+}
+
+.badge {
+    font-size: 0.68rem;
+    padding: 0.24em 0.5em;
+}
+
+.dropdown-menu {
+    padding: 0.3rem;
+    font-size: 0.92rem;
+}
+
+.dropdown-item {
+    padding: 0.35rem 0.7rem;
+}
+
+.modal-header,
+.modal-footer {
+    padding: 0.6rem 1rem;
+}
+
+.modal-body {
+    padding: 0.8rem 1rem;
+}
+
+.content-footer {
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+    font-size: 0.85rem;
+}
+
+.pagination {
+    --bs-pagination-padding-x: 0.55rem;
+    --bs-pagination-padding-y: 0.28rem;
+    --bs-pagination-font-size: 0.9rem;
+}

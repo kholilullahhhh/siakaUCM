@@ -51,6 +51,9 @@
    <!-- Include Scripts for customizer, helper, analytics, config -->
    <!-- $isFront is used to append the front layout scriptsIncludes only on the front layout otherwise the variable will be blank -->
    @include('layouts/sections/scriptsIncludes' . $isFront)
+
+   <!-- SIAKA compact layout: loaded last so a normal refresh uses the newest hashed CSS -->
+   @vite(['resources/assets/css/siaka-compact.css'])
 </head>
 
 <body>

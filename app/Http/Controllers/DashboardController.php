@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\DashboardService;
+use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
@@ -11,7 +12,7 @@ class DashboardController extends Controller
     /**
      * Display the dashboard analytics page
      */
-    public function index()
+    public function index(Request $request)
     {
         $user = auth()->user();
         $siakaSummary = $this->dashboardService->summary($user);
@@ -26,7 +27,15 @@ class DashboardController extends Controller
             'admin-prodi',
             'admin-keuangan',
         ], true)) {
-            return view('pages.dashboard.admin', compact('siakaSummary'));
+            return view('pages.dashboard.admin', [
+                'siakaSummary' => $siakaSummary,
+                'dashboard' => $this->dashboardService->dashboardData($user, $request->only([
+                    'academic_year_id',
+                    'semester_id',
+                    'faculty_id',
+                    'study_program_id',
+                ])),
+            ]);
         }
 
         // Default dashboard for non-admin users

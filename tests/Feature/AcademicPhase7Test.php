@@ -351,7 +351,7 @@ test('dashboard summary renders scoped siaka statistics', function () {
     $this->actingAs($user)
         ->get(route('dashboard'))
         ->assertOk()
-        ->assertSee('Ringkasan SIAKA')
+        ->assertSee('Dashboard Administrator')
         ->assertSee($this->semester->name);
 });
 

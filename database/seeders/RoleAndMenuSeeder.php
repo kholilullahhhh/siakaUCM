@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 class RoleAndMenuSeeder extends Seeder
 {
@@ -32,23 +31,30 @@ class RoleAndMenuSeeder extends Seeder
             $roleIds[$role['slug']] = DB::table('roles')->where('slug', $role['slug'])->first()->id;
         }
 
+        // Remove obsolete template menus so rerunning this seeder keeps
+        // existing databases aligned with the current sidebar.
+        $obsoleteMenuIds = DB::table('menus')
+            ->whereIn('slug', ['products.index', 'api-docs'])
+            ->pluck('id');
+
+        DB::table('role_menu')->whereIn('menu_id', $obsoleteMenuIds)->delete();
+        DB::table('menus')->whereIn('id', $obsoleteMenuIds)->delete();
+
         // 2. Menus
         $menus = [
             ['name' => 'Dashboard', 'slug' => 'dashboard', 'path' => '/', 'icon' => 'ri-home-smile-line', 'order_no' => 1],
-            ['name' => 'User Management', 'slug' => 'user-management', 'path' => null, 'icon' => 'ri-user-settings-line', 'order_no' => 2],
+            ['name' => 'User Management', 'slug' => 'user-management', 'path' => null, 'icon' => 'ri-user-settings-line', 'order_no' => 101],
             ['parent' => 'User Management', 'name' => 'Users', 'slug' => 'user.index', 'path' => '/user', 'icon' => 'ri-user-line', 'order_no' => 1],
             ['parent' => 'User Management', 'name' => 'Roles', 'slug' => 'role.index', 'path' => '/role', 'icon' => 'ri-shield-user-line', 'order_no' => 2],
             ['parent' => 'User Management', 'name' => 'Menus', 'slug' => 'menu.index', 'path' => '/menu', 'icon' => 'ri-menu-search-line', 'order_no' => 3],
             ['parent' => 'User Management', 'name' => 'Permissions', 'slug' => 'permission.index', 'path' => '/permission', 'icon' => 'ri-lock-password-line', 'order_no' => 4],
-            ['name' => 'Katalog Produk', 'slug' => 'products.index', 'path' => '/products', 'icon' => 'ri-shopping-bag-3-line', 'order_no' => 3],
-            ['name' => 'Activity Log', 'slug' => 'activity-log.index', 'path' => '/activity-log', 'icon' => 'ri-history-line', 'order_no' => 4],
-            ['name' => 'API Docs', 'slug' => 'api-docs', 'path' => '/api/documentation', 'icon' => 'ri-book-open-line', 'order_no' => 5],
+            ['name' => 'Activity Log', 'slug' => 'activity-log.index', 'path' => '/activity-log', 'icon' => 'ri-history-line', 'order_no' => 102],
         ];
 
         $menuIdMap = [];
         foreach ($menus as $m) {
             $parentId = isset($m['parent']) ? ($menuIdMap[$m['parent']] ?? null) : null;
-            
+
             DB::table('menus')->updateOrInsert(
                 ['slug' => $m['slug']],
                 [
@@ -62,7 +68,7 @@ class RoleAndMenuSeeder extends Seeder
                     'updated_at' => now(),
                 ]
             );
-            
+
             $dbMenu = DB::table('menus')->where('slug', $m['slug'])->first();
             $menuIdMap[$m['name']] = $dbMenu->id;
 
@@ -110,7 +116,7 @@ class RoleAndMenuSeeder extends Seeder
             }
 
             // Assign some to Visitor (Full view of public features but Read Only)
-            if (in_array($m['slug'], ['dashboard', 'products.index'])) {
+            if (in_array($m['slug'], ['dashboard'])) {
                 DB::table('role_menu')->updateOrInsert(
                     ['role_id' => $roleIds['visitor'], 'menu_id' => $dbMenu->id],
                     [

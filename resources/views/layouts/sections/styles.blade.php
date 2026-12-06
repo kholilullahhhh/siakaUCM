@@ -28,6 +28,7 @@
 <!-- Page Styles -->
 @yield('page-style')
 
+
 <style id="dynamic-theme-style">
    :root {
       --bs-primary: {{ $themeColor }};

@@ -20,6 +20,7 @@ use App\Repositories\CoursePrerequisiteRepository;
 use App\Repositories\CourseRepository;
 use App\Repositories\CurriculumCourseRepository;
 use App\Repositories\CurriculumRepository;
+use App\Repositories\DashboardRepository;
 use App\Repositories\FacultyRepository;
 use App\Repositories\GradeScaleRepository;
 use App\Repositories\LecturerRepository;
@@ -222,6 +223,10 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(
             \App\Contracts\Repositories\AnnouncementRepository::class,
             AnnouncementRepository::class
+        );
+        $this->app->bind(
+            \App\Contracts\Repositories\DashboardRepository::class,
+            DashboardRepository::class
         );
     }
 
