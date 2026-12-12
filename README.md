@@ -172,7 +172,7 @@ Dokumentasi pengembangan sistem tersedia dalam beberapa panduan berikut.
 ### 1. Clone Repository
 
 ```bash
-[git clone <repository-url>](https://github.com/kholilullahhhh/siakaUCM.git)
+git clone https://github.com/kholilullahhhh/siakaUCM.git
 cd siakaUCM
 ```
 
