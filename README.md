@@ -1,114 +1,350 @@
-# 🚀 Universitas Cokroaminoto Makassar
+# 🎓 SIAKA — Sistem Informasi Akademik Universitas Cokroaminoto Makassar
 
-A modern Laravel starter template designed with **Service Repository Pattern**, **Audit Trail**, and **Powerful File Management**. Optimized for enterprise scalability and developer productivity.
+**Sistem Informasi Akademik Terintegrasi Universitas Cokroaminoto Makassar**
+
+SIAKA (Sistem Informasi Akademik) merupakan aplikasi berbasis web yang dikembangkan untuk mendukung digitalisasi dan pengelolaan administrasi akademik Universitas Cokroaminoto Makassar. Sistem ini dirancang untuk mengintegrasikan berbagai aktivitas akademik dan administrasi universitas dalam satu platform yang terstruktur, terpusat, dan mudah digunakan.
+
+Dibangun menggunakan Laravel dengan arsitektur **Service Repository Pattern**, sistem ini mengutamakan maintainability, scalability, security, dan efisiensi pengelolaan data perguruan tinggi.
 
 ---
 
 ## 🌟 Key Features
 
--   🏗️ **Service Repository Pattern** - Clean, structured, and testable codebase.
--   🛡️ **Granular Role & Permission** - Robust RBAC (Role Based Access Control) down to per-menu actions (Create, Read, Update, Delete).
--   🕵️ **Activity Log (Audit Trail)** - Automatically track every data change with Before/After snapshots via Trait.
--   ⚙️ **Global Settings & Branding** - Manage App Name, Logo, Favicon, and System settings from the UI.
--   👤 **Personal Profile & Avatar** - Dedicated page for users to manage info, passwords, and profile pictures.
--   📊 **Role-Based Dashboards** - Specific views tailored for Administrators and regular Users.
--   �️‍♂️ **User Impersonation** - Super Admin can login as any user to troubleshoot issues without needing their password.
--   �📁 **File Upload Manager** - Centralized file handling with auto-resize and optimization.
--   🎨 **Premium Admin UI** - Powered by Sneat Bootstrap 5 with Dark/Light mode support.
--   🏥 **System Health Monitoring** - Built-in endpoints to monitor application and database status.
--   🤖 **Custom Code Generator** - Scaffold complete CRUD modules with a single command.
--   📖 **API Documentation** - Interactive Swagger (OpenAPI) docs out of the box.
--   🔔 **Global Alert System** - Pre-configured SweetAlert2 & Toastr integration.
+### 🏛️ 1. Academic Management System
+
+Pengelolaan seluruh aktivitas akademik universitas secara terintegrasi.
+
+- **Student Management** — Pengelolaan data mahasiswa, identitas, status akademik, dan riwayat pendidikan.
+- **Lecturer Management** — Pengelolaan data dosen dan informasi akademik.
+- **Faculty & Study Program** — Manajemen fakultas dan program studi.
+- **Academic Year & Semester** — Pengaturan tahun akademik dan periode semester.
+- **Curriculum Management** — Pengelolaan kurikulum dan struktur mata kuliah.
+- **Course Management** — Pengelolaan mata kuliah, SKS, dan distribusi mata kuliah.
+- **Class & Schedule Management** — Pengaturan kelas perkuliahan dan jadwal akademik.
+
+### 📚 2. Student Academic Services
+
+Fasilitas untuk mendukung proses administrasi akademik mahasiswa.
+
+- **KRS (Kartu Rencana Studi)** — Pengisian rencana studi mahasiswa.
+- **KRS Approval** — Workflow pemeriksaan dan persetujuan KRS.
+- **Class Attendance** — Pengelolaan kehadiran perkuliahan.
+- **Grade Management** — Penginputan dan pengelolaan nilai mahasiswa.
+- **Grade Finalization** — Proses finalisasi nilai oleh pihak berwenang.
+- **KHS (Kartu Hasil Studi)** — Informasi hasil studi setiap semester.
+- **Academic Transcript** — Riwayat dan rekapitulasi hasil studi mahasiswa.
+
+### 📊 3. Academic Reporting
+
+Menyediakan informasi dan laporan untuk mendukung kebutuhan administrasi dan pengambilan keputusan.
+
+- Laporan data mahasiswa.
+- Laporan dosen.
+- Laporan akademik per semester.
+- Rekapitulasi KRS dan KHS.
+- Rekapitulasi nilai mahasiswa.
+- Laporan aktivitas akademik.
+- Penyajian data berdasarkan fakultas dan program studi.
+
+### 🌐 4. University Website & CMS
+
+Pengelolaan informasi publik universitas melalui halaman website yang terintegrasi dengan sistem administrasi.
+
+- **University Profile** — Informasi profil, sejarah, visi, dan misi universitas.
+- **Faculty & Study Programs** — Informasi fakultas dan program studi.
+- **News & Announcements** — Pengelolaan berita dan pengumuman universitas.
+- **Gallery Management** — Pengelolaan dokumentasi dan galeri kegiatan.
+- **Facilities Management** — Informasi fasilitas universitas.
+- **Contact Information** — Pengelolaan informasi kontak.
+- **SEO Management** — Pengaturan metadata dan informasi SEO halaman publik.
+
+### 🏢 5. Dynamic Organizational Structure
+
+Modul untuk mengelola dan menampilkan struktur organisasi Universitas Cokroaminoto Makassar secara dinamis.
+
+- Pengelolaan periode kepengurusan.
+- Manajemen jabatan dan posisi organisasi.
+- Pengelolaan data pejabat dan personel.
+- Relasi hierarki parent-child antarjabatan.
+- Pengaturan publikasi struktur organisasi.
+- Visualisasi struktur organisasi secara interaktif.
+- Fitur zoom, pan, pencarian, dan cetak struktur organisasi.
+
+### ⚙️ 6. System Administration
+
+Fitur administrasi inti untuk mendukung pengelolaan aplikasi.
+
+- **Role-Based Access Control (RBAC)** — Pengaturan hak akses berdasarkan role dan permission.
+- **Granular Permissions** — Pengaturan izin Create, Read, Update, dan Delete pada setiap menu.
+- **Activity Log (Audit Trail)** — Pencatatan aktivitas pengguna dengan snapshot Before/After.
+- **Global Settings** — Pengaturan nama aplikasi, logo, favicon, dan konfigurasi sistem.
+- **User Management** — Pengelolaan akun pengguna.
+- **Personal Profile** — Pengaturan profil, password, dan foto avatar.
+- **User Impersonation** — Fasilitas Super Admin untuk mengakses akun pengguna dalam kebutuhan troubleshooting.
+- **File Upload Manager** — Pengelolaan file terpusat dengan optimasi gambar.
+- **Role-Based Dashboard** — Dashboard berdasarkan hak akses pengguna.
+- **System Health Monitoring** — Monitoring status aplikasi dan database.
 
 ---
 
-## 📁 Documentation Guide
+## 👥 User Roles & Access Management
 
-For in-depth explanations of the features and how to use them, please refer to the following guides:
+SIAKA menggunakan sistem Role-Based Access Control (RBAC) untuk mengatur hak akses pengguna sesuai tanggung jawab masing-masing.
 
-| Guide                                                 | Description                                           |
-| ----------------------------------------------------- | ----------------------------------------------------- |
-| 📘 **[FEATURES_GUIDE.md](FEATURES_GUIDE.md)**         | **FULL OVERVIEW** of all available features.          |
-| 🛠 **[DEVELOPMENT_GUIDE.md](DEVELOPMENT_GUIDE.md)**   | **CODING STANDARDS** and how to add new modules.      |
-| 🕵️ **[ACTIVITY_LOG_GUIDE.md](ACTIVITY_LOG_GUIDE.md)** | Detailed audit trail & user monitoring documentation. |
-| 🔔 **[ALERT_SYSTEM_GUIDE.md](ALERT_SYSTEM_GUIDE.md)** | How to use the global SweetAlert & Toastr system.     |
+| Role | Responsibilities |
+|---|---|
+| Super Admin | Pengelolaan keseluruhan sistem, konfigurasi, dan administrasi akses. |
+| Admin Akademik | Pengelolaan administrasi dan proses akademik universitas. |
+| Pimpinan Universitas | Pemantauan informasi dan laporan akademik. |
+| Admin Fakultas | Pengelolaan administrasi akademik tingkat fakultas. |
+| Program Studi | Pengelolaan kegiatan akademik program studi. |
+| Dosen | Pengelolaan aktivitas perkuliahan, presensi, dan nilai. |
+| Mahasiswa | Akses informasi akademik, KRS, KHS, dan riwayat studi. |
+| Operator | Pengelolaan data sesuai kewenangan yang diberikan. |
+
+*Hak akses setiap role dapat dikonfigurasi melalui modul RBAC. Daftar role dan kewenangan final mengikuti konfigurasi sistem.*
 
 ---
 
-## 🚀 Quick Start
+## 🏗️ Architecture & Development Standards
 
-### 1. Clone & Install
+SIAKA dikembangkan menggunakan pendekatan modular dengan pemisahan tanggung jawab setiap lapisan aplikasi.
 
-```bash
-git clone https://github.com/ookapratama/base-laravel.git
-cd base-laravel
-composer install && npm install
+### Service Repository Pattern
+
+Struktur pengembangan menggunakan pemisahan antara Controller, Service, Repository, dan Model.
+
+```text
+Request
+   │
+   ▼
+Controller
+   │
+   ▼
+Service
+   │
+   ▼
+Repository
+   │
+   ▼
+Model
+   │
+   ▼
+Database
 ```
 
-### 2. Setup Environment
+**Tanggung jawab setiap layer:**
+
+- **Controller** — Menangani HTTP request dan response.
+- **Service** — Menangani business logic dan proses aplikasi.
+- **Repository** — Menangani komunikasi dan query database.
+- **Model** — Merepresentasikan struktur dan relasi data.
+
+### Development Principles
+
+- Modular Feature Development.
+- Separation of Concerns.
+- Reusable Components.
+- Centralized Authorization.
+- Consistent Validation.
+- Database Transaction Management.
+- Activity Logging.
+- Maintainable and Scalable Codebase.
+
+---
+
+## 📁 Project Documentation
+
+Dokumentasi pengembangan sistem tersedia dalam beberapa panduan berikut.
+
+| Documentation | Description |
+|---|---|
+| `README.md` | Gambaran umum sistem, fitur, dan instalasi. |
+| `FEATURES_GUIDE.md` | Dokumentasi fitur dan modul aplikasi. |
+| `DEVELOPMENT_GUIDE.md` | Standar coding dan panduan pengembangan modul. |
+| `ACTIVITY_LOG_GUIDE.md` | Dokumentasi audit trail dan monitoring aktivitas. |
+| `ALERT_SYSTEM_GUIDE.md` | Panduan penggunaan SweetAlert2 dan Toastr. |
+
+---
+
+## 🚀 Installation & Setup
+
+### 1. Clone Repository
+
+```bash
+[git clone <repository-url>](https://github.com/kholilullahhhh/siakaUCM.git)
+cd siakaUCM
+```
+
+### 2. Install Dependencies
+
+```bash
+composer install
+npm install
+```
+
+### 3. Configure Environment
+
+Salin file konfigurasi environment:
 
 ```bash
 cp .env.example .env
+```
+
+Generate application key:
+
+```bash
 php artisan key:generate
 ```
 
-### 3. Setup Database & Assets
+Sesuaikan konfigurasi database pada file `.env`.
+
+```env
+APP_NAME="SIAKA Universitas Cokroaminoto Makassar"
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://localhost:8000
+APP_TIMEZONE=Asia/Makassar
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=siaka_universitas
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### 4. Database Migration & Seeding
+
+Jalankan migrasi database:
+
+```bash
+php artisan migrate
+```
+
+Jika ingin melakukan instalasi ulang database sekaligus menjalankan seeder:
 
 ```bash
 php artisan migrate:fresh --seed
+```
+
+**Warning:** `migrate:fresh` akan menghapus seluruh tabel beserta data yang tersimpan. Gunakan hanya pada lingkungan pengembangan atau database yang memang boleh di-reset.
+
+### 5. Build Frontend Assets
+
+```bash
 npm run build
 ```
 
-### 4. Run the Project
+### 6. Run Application
+
+Jalankan aplikasi:
 
 ```bash
-# Using the built-in shortcut
-composer dev
+php artisan serve
+```
+
+Jalankan Vite dalam mode development jika diperlukan:
+
+```bash
+npm run dev
+```
+
+Akses aplikasi melalui:
+
+```text
+http://localhost:8000
 ```
 
 ---
 
-## 💡 Pro Tip: Creating a New Feature
+## 🛠️ Creating New Modules
 
-Want to create a new module (e.g., Product)? Use our custom generator:
+SIAKA menggunakan custom feature generator untuk mempercepat pengembangan modul baru.
+
+Contoh membuat modul Mahasiswa:
 
 ```bash
-# Basic usage
-php artisan make:feature Product
-
-# With subdirectory support
-php artisan make:feature Admin/User
+php artisan make:feature Student
 ```
 
-This scaffolding includes Repository, Service, Controller, Request, and **full CRUD Blade views**. See **[DEVELOPMENT_GUIDE.md](DEVELOPMENT_GUIDE.md)** for details.
+Membuat modul di dalam subdirektori:
+
+```bash
+php artisan make:feature Academic/Student
+```
+
+Generator akan membuat struktur dasar yang mencakup:
+
+- Repository
+- Service
+- Controller
+- Form Request
+- CRUD Blade Views
+
+Setelah proses scaffolding, sesuaikan implementasi dengan kebutuhan business logic modul akademik.
 
 ---
 
-## 📦 Tech Stack
+## 📦 Technology Stack
 
--   **Backend**: Laravel 12.x, PHP 8.2+
--   **Frontend**: Bootstrap 5, Vite, jQuery (Sneat Template)
--   **Database**: MySQL / PostgreSQL / SQLite
--   **API Docs**: Swagger (L5-Swagger)
--   **System**: PHP 8.2+ Type Safety & Modern Features
+| Category | Technology |
+|---|---|
+| Backend Framework | Laravel 12.x |
+| Programming Language | PHP 8.2+ |
+| Frontend | Bootstrap 5 |
+| Admin Template | Sneat Bootstrap 5 |
+| JavaScript | jQuery |
+| Asset Bundler | Vite |
+| Database | MySQL / PostgreSQL / SQLite |
+| Architecture | Service Repository Pattern |
+| Authorization | Role-Based Access Control |
+| API Documentation | Swagger / OpenAPI (L5-Swagger) |
+| Alert & Notification | SweetAlert2 & Toastr |
+| File Management | Centralized File Upload Manager |
 
 ---
 
-## 💖 Support & Sponsoring
+## 🔐 Security & Data Management
 
-If you find this project useful, please consider supporting its development. Your support helps keep the project active and allows me to create more open-source tools.
+Keamanan dan integritas data menjadi bagian penting dalam pengembangan SIAKA.
 
--   **GitHub Sponsors**: [Sponsor @ookapratama](https://github.com/sponsors/ookapratama)
--   **Buy Me a Coffee**: [buymeacoffee.com/ookapratama](https://www.buymeacoffee.com/ookapratama)
+- Authentication dan authorization.
+- Role-based menu access.
+- Granular CRUD permissions.
+- Request validation.
+- CSRF protection.
+- Password hashing.
+- Activity audit trail.
+- Controlled file uploads.
+- Database transaction handling.
+- Protected administrative routes.
 
-For Indonesian supporters:
+---
 
--   **Trakteer**: [trakteer.id/ookapratama](https://trakteer.id/ftopxczkt5voq7rg0zyn/gift)
+## 🎯 Project Objectives
+
+Pengembangan SIAKA bertujuan untuk:
+
+1. Mengintegrasikan pengelolaan administrasi akademik Universitas Cokroaminoto Makassar.
+2. Meningkatkan efisiensi pengelolaan data mahasiswa, dosen, fakultas, dan program studi.
+3. Mempermudah proses administrasi perkuliahan dan layanan akademik.
+4. Menyediakan akses informasi akademik secara terpusat.
+5. Meningkatkan transparansi dan akuntabilitas melalui audit trail.
+6. Mendukung digitalisasi informasi dan publikasi universitas.
+7. Menyediakan platform yang scalable untuk pengembangan fitur akademik selanjutnya.
 
 ---
 
 ## 📄 License
 
-This project is open-sourced software licensed under the [MIT license](LICENSE).
+Proyek ini dikembangkan untuk mendukung digitalisasi sistem informasi akademik Universitas Cokroaminoto Makassar.
 
-_© 2026 Universitas Cokroaminoto Makassar. Seluruh hak cipta dilindungi._
+© 2026 Universitas Cokroaminoto Makassar. Seluruh hak cipta dilindungi.
+
+---
+
+<p align="center">
+  <strong>SIAKA — Universitas Cokroaminoto Makassar</strong><br>
+  Integrated Academic Information System
+</p>
